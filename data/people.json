@@ -25,6 +25,31 @@
     "roles": ["Lead", "Firmware"]
   },
   {
+    "name": "Pedro Teixeira",
+    "country": "Portugal",
+    "code": "PT",
+    "github": "https://github.com/metal-stress",
+    "focus": "Peter-PON, firmware for Lantiq FALC ON GPON sticks",
+    "roles": ["Lead", "Firmware"]
+  },
+  {
+    "name": "Daniil",
+    "formerly": "\u0428\u0442\u0435\u0443\u0434",
+    "country": "Russia",
+    "code": "RU",
+    "github": "https://github.com/shteudguy",
+    "focus": "Peter-PON, firmware for Lantiq FALC ON GPON sticks",
+    "roles": ["Lead", "Firmware"]
+  },
+  {
+    "name": "Andre Ziviani",
+    "country": null,
+    "code": null,
+    "github": "https://github.com/AndreZiviani",
+    "focus": "RTL9601 OSS: Linux 6.18 with open switch, GPON and OMCI drivers for any RTL9601 stick, including ODI, Ubiquiti UF-Instant and D-Link DPN-100",
+    "roles": ["Lead", "Firmware"]
+  },
+  {
     "name": "YuukiJapanTech",
     "country": "Japan",
     "code": "JP",
@@ -41,39 +66,6 @@
     "roles": ["Lead", "Reverse engineering", "Firmware"]
   },
   {
-    "name": "Andre Ziviani",
-    "country": null,
-    "code": null,
-    "github": "https://github.com/AndreZiviani",
-    "focus": "RTL9601 OSS: Linux 6.18 with open switch, GPON and OMCI drivers for any RTL9601 stick, including ODI, Ubiquiti UF-Instant and D-Link DPN-100",
-    "roles": ["Lead", "Firmware"]
-  },
-  {
-    "name": "CATCrypt",
-    "country": "Belarus",
-    "code": "BY",
-    "github": null,
-    "focus": "CatOS, RTL9601 firmware for networks in Belarus",
-    "roles": ["Developer", "Tester"]
-  },
-  {
-    "name": "Pedro Teixeira",
-    "country": "Portugal",
-    "code": "PT",
-    "github": "https://github.com/metal-stress",
-    "focus": "Peter-PON, firmware for Lantiq FALC ON GPON sticks",
-    "roles": ["Developer", "Firmware"]
-  },
-  {
-    "name": "Daniil",
-    "formerly": "\u0428\u0442\u0435\u0443\u0434",
-    "country": "Russia",
-    "code": "RU",
-    "github": "https://github.com/shteudguy",
-    "focus": "Peter-PON, firmware for Lantiq FALC ON GPON sticks",
-    "roles": ["Developer", "Firmware"]
-  },
-  {
     "name": "Rajko Stojadinovic",
     "country": null,
     "code": null,
@@ -88,6 +80,14 @@
     "github": "https://github.com/stich86",
     "focus": "Firmware patches",
     "roles": ["Developer", "Tester", "Reverse engineering"]
+  },
+  {
+    "name": "CATCrypt",
+    "country": "Belarus",
+    "code": "BY",
+    "github": null,
+    "focus": "CatOS, RTL9601 firmware for networks in Belarus",
+    "roles": ["Developer", "Tester"]
   },
   {
     "name": "Ryukura",
