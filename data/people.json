@@ -5,7 +5,7 @@
     "code": "MY",
     "github": "https://github.com/Anime4000",
     "focus": "Leading RTL960x GPON hacking",
-    "roles": ["Lead", "Firmware"]
+    "roles": ["Lead", "Reverse engineering", "Firmware"]
   },
   {
     "name": "djGrrr",
@@ -13,7 +13,7 @@
     "code": "CA",
     "github": "https://github.com/djGrrr",
     "focus": "Leading 8311 XGS-PON",
-    "roles": ["Lead", "Firmware"]
+    "roles": ["Lead", "Reverse engineering", "Firmware"]
   },
   {
     "name": "wackejohn",
@@ -22,7 +22,7 @@
     "github": null,
     "community": "right.com.cn",
     "focus": "Lantiq GPON reverse engineering for Peter-PON, and the Peter-PON port to the 8311 XGS-PON platform",
-    "roles": ["Lead", "Firmware"]
+    "roles": ["Lead", "Reverse engineering", "Firmware"]
   },
   {
     "name": "Pedro Teixeira",
@@ -30,16 +30,15 @@
     "code": "PT",
     "github": "https://github.com/metal-stress",
     "focus": "Peter-PON, firmware for Lantiq FALC ON GPON sticks",
-    "roles": ["Lead", "Firmware"]
+    "roles": ["Lead", "Reverse engineering", "Firmware"]
   },
   {
-    "name": "Daniil",
-    "formerly": "\u0428\u0442\u0435\u0443\u0434",
+    "name": "shteudguy",
     "country": "Russia",
     "code": "RU",
     "github": "https://github.com/shteudguy",
     "focus": "Peter-PON, firmware for Lantiq FALC ON GPON sticks",
-    "roles": ["Lead", "Firmware"]
+    "roles": ["Lead", "Reverse engineering", "Firmware"]
   },
   {
     "name": "Andre Ziviani",
@@ -47,7 +46,7 @@
     "code": "BR",
     "github": "https://github.com/AndreZiviani",
     "focus": "RTL9601 OSS: Linux 6.18 with open switch, GPON and OMCI drivers for any RTL9601 stick, including ODI, Ubiquiti UF-Instant and D-Link DPN-100",
-    "roles": ["Lead", "Firmware"]
+    "roles": ["Lead", "Reverse engineering", "Firmware"]
   },
   {
     "name": "YuukiJapanTech",
@@ -55,7 +54,7 @@
     "code": "JP",
     "github": "https://github.com/YuukiJapanTech",
     "focus": "XGS-PON hacking, CA8271x firmware",
-    "roles": ["Lead", "Firmware"]
+    "roles": ["Lead", "Reverse engineering", "Firmware"]
   },
   {
     "name": "\u00c1nzelox Zeravl\u00e1",
