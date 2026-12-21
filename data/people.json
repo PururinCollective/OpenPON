@@ -66,6 +66,15 @@
     "roles": ["Lead", "Reverse engineering", "Firmware"]
   },
   {
+    "name": "AliLostInTheDark",
+	"formerly": "Ali",
+    "country": "India",
+    "code": "IN",
+    "github": "https://github.com/AliLostInTheDark",
+    "focus": "RTL9607/ARM platfrom ONT router hacking, Wireless engineering.",
+    "roles": ["Lead", "Reverse engineering", "Wireless expert"]
+  },
+  {
     "name": "Rajko Stojadinovic",
     "country": null,
     "code": null,
