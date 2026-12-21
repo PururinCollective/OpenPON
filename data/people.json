@@ -43,8 +43,8 @@
   },
   {
     "name": "Andre Ziviani",
-    "country": null,
-    "code": null,
+    "country": "Brazil",
+    "code": "BR",
     "github": "https://github.com/AndreZiviani",
     "focus": "RTL9601 OSS: Linux 6.18 with open switch, GPON and OMCI drivers for any RTL9601 stick, including ODI, Ubiquiti UF-Instant and D-Link DPN-100",
     "roles": ["Lead", "Firmware"]
