@@ -8,7 +8,7 @@
 <meta name="description" content="PPPoE Half-Bridge keeps the PPPoE session on the ONT and hands the public IPv4 address to the router over DHCP, so the router runs a plain IPoE WAN with hardware offload.">
 <link rel="canonical" href="https://openpon.org/pppoe-half-bridge.html">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
-<meta name="version" content="2026.12.21.1">
+<meta name="version" content="2026.12.21.2">
 <meta name="author" content="Open PON Foundation">
 <meta name="theme-color" content="#ffffff">
 <meta name="color-scheme" content="light">
@@ -31,7 +31,7 @@
 <meta name="twitter:description" content="The ONT keeps the PPPoE session in its packet engine and hands the public IPv4 address to the router over DHCP.">
 <meta name="twitter:image" content="https://openpon.org/assets/og-cover.png">
 
-<link rel="stylesheet" href="css/style.css?v=2026.12.21.1">
+<link rel="stylesheet" href="css/style.css?v=2026.12.21.2">
 <script>document.documentElement.className += ' js';</script>
 
 <script type="application/ld+json">
@@ -279,12 +279,69 @@
       <header class="section-head">
         <h2 id="measurements-title">Measurements</h2>
         <p class="lede">
-          Results published in the project documentation, measured on the firmware projects that
-          implement the mode. Throughput at 2.5 Gbit/s has not been measured on either unit.
+          Speed tests over a live subscriber service, and bench results published in the project
+          documentation.
         </p>
       </header>
+
+      <div class="subhead">
+        <h3 id="speed-tests-title">Speed tests on a subscriber line</h3>
+      </div>
       <div class="table-wrap">
-        <table class="table table--stack">
+        <table class="table table--stack" aria-labelledby="speed-tests-title">
+          <thead>
+            <tr><th scope="col">Unit</th><th scope="col">Firmware</th><th scope="col">Test client</th><th scope="col">Downstream</th><th scope="col">Upstream</th><th scope="col">Latency</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Remix ONT Box</th>
+              <td data-label="Firmware">RemixWrt IIDX</td>
+              <td data-label="Test client">Laptop connected directly, 2.5 GbE</td>
+              <td data-label="Downstream">2091.85 Mbit/s</td>
+              <td data-label="Upstream">1034.66 Mbit/s</td>
+              <td data-label="Latency">7 ms</td>
+            </tr>
+            <tr>
+              <th scope="row">D-Link DPN-FX3060V</th>
+              <td data-label="Firmware">NijikaWrt</td>
+              <td data-label="Test client">Computer behind a router</td>
+              <td data-label="Downstream">2055.26 Mbit/s</td>
+              <td data-label="Upstream">912.58 Mbit/s</td>
+              <td data-label="Latency">7 ms</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="figure-pair">
+        <figure class="figure">
+          <a href="assets/remix-ont-box-speedtest.jpg">
+            <img src="assets/remix-ont-box-speedtest.jpg" width="1600" height="992" loading="lazy" decoding="async"
+                 alt="Photograph of the Remix ONT Box circuit board with its fibre and Ethernet cables, beside a laptop. The laptop shows a 2.5 Gbit/s Ethernet link, a DHCP lease with subnet mask 255.255.255.255 and gateway 198.51.100.1, and a Speedtest result of 2091.85 Mbit/s download, 1034.66 Mbit/s upload and 7 ms ping.">
+          </a>
+          <figcaption>Remix ONT Box with a laptop on its 2.5 GbE port. The laptop holds the session
+            address with a 255.255.255.255 mask and gateway 198.51.100.1.</figcaption>
+        </figure>
+        <figure class="figure figure--screenshot">
+          <a href="assets/dpn-fx3060v-speedtest.png">
+            <img src="assets/dpn-fx3060v-speedtest.png" width="416" height="422" loading="lazy" decoding="async"
+                 alt="Speedtest result of 2055.26 Mbit/s download and 912.58 Mbit/s upload, with 7 ms ping and 1 ms jitter, against a Telekom Malaysia Berhad server in Melaka.">
+          </a>
+          <figcaption>D-Link DPN-FX3060V, measured from a computer behind a router.</figcaption>
+        </figure>
+      </div>
+      <p class="section-foot">
+        Speedtest by Ookla against a Telekom Malaysia server in Melaka, December 2026. Both tests
+        ran on the same subscriber line. Each result is a single run on a live service, so it also
+        depends on the service and the test server. Hardware addresses, public addresses and
+        location details are redacted from the images.
+      </p>
+
+      <div class="subhead">
+        <h3 id="bench-title">Bench measurements</h3>
+      </div>
+      <div class="table-wrap">
+        <table class="table table--stack" aria-labelledby="bench-title">
           <thead>
             <tr><th scope="col">Hardware path</th><th scope="col">Unit</th><th scope="col">Date</th><th scope="col">Result</th></tr>
           </thead>
@@ -359,6 +416,7 @@
       <div class="card">
         <p class="card__meta">Related</p>
         <ul class="link-list">
+          <li><a class="link-arrow" href="news.html#remix-ont-pppoe-half-bridge">Half-Bridge on the Remix ONT Box</a></li>
           <li><a class="link-arrow" href="news.html#falc-on-pppoe-half-bridge">Half-Bridge for FALC ON sticks</a></li>
           <li><a class="link-arrow" href="programmes.html#firmware">Firmware catalogue</a></li>
           <li><a class="link-arrow" href="deployments.html#hardware">Supported host hardware</a></li>
@@ -447,6 +505,6 @@
 </footer>
 <!-- /layout:footer -->
 
-<script src="js/main.js?v=2026.12.21.1"></script>
+<script src="js/main.js?v=2026.12.21.2"></script>
 </body>
 </html>

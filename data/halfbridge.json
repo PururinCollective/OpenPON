@@ -2,7 +2,7 @@
   "updated": "December 2026",
   "platforms": [
     {
-      "equipment": "RemixONT Box",
+      "equipment": "Remix ONT Box",
       "firmware": "RemixWrt IIDX",
       "type": "MediaTek ONT development kit",
       "available": true

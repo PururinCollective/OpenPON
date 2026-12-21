@@ -31,7 +31,8 @@
       { "name": "ZRV OS", "note": "SFP firmware, RTL9602" },
       { "name": "NijikaWrt", "note": "OpenWrt ONT, RTL9607DQ", "status": "Experimental", "level": "experimental", "url": "https://github.com/PururinCollective/dpn-fx3060v-a1-openwrt" },
       { "name": "NijikaWrt IIDX", "note": "OpenWrt for MIPS SFP and ARM ONT", "status": "In development", "level": "dev" },
-      { "name": "Peter-PON for LUNA", "note": "Peter-PON port to LUNA SFP sticks", "status": "In development", "level": "dev" }
+      { "name": "Peter-PON for LUNA", "note": "Peter-PON port to LUNA SFP sticks", "status": "In development", "level": "dev" },
+      { "name": "PPPoE Half-Bridge", "note": "NijikaWrt on the D-Link DPN-FX3060V", "status": "Experimental", "level": "experimental", "url": "https://github.com/PururinCollective/pppoe-half-bridge" }
     ]
   },
   {
@@ -40,11 +41,12 @@
     "summary": "OpenWrt on Airoha EN7581 ONT gateways, and the Banana Pi BPI-R4 as an OpenWrt host for a GPON or XGS-PON stick in its SFP+ cage.",
     "specs": [
       { "label": "Form factor", "value": "ONT gateway, router with PON stick" },
-      { "label": "ONT hardware", "value": "Skyworth SK-G7220 (Airoha EN7581, Wi-Fi 7), RemixONT Box (MediaTek ONT development kit)" },
+      { "label": "ONT hardware", "value": "Skyworth SK-G7220 (Airoha EN7581, Wi-Fi 7), Remix ONT Box (MediaTek ONT development kit)" },
       { "label": "Host hardware", "value": "Banana Pi BPI-R4 (Filogic 880, 2x SFP+)" }
     ],
     "projects": [
       { "name": "RemixWrt IIDX", "note": "OpenWrt and LuCI, Bridge and AIO variants", "status": "Beta", "level": "beta", "url": "https://github.com/PururinCollective/sk-g7220-openwrt" },
+      { "name": "PPPoE Half-Bridge", "note": "RemixWrt IIDX on the Remix ONT Box", "status": "Experimental", "level": "experimental", "url": "https://github.com/PururinCollective/pppoe-half-bridge" },
       { "name": "BPI-R4 + PON stick", "note": "OpenWrt host, open firmware on the stick" }
     ]
   }

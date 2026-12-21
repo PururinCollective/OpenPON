@@ -936,6 +936,15 @@ figure + .spec-grid { margin-top: var(--s-7); }
 
 .figure img { width: 100%; border: 1px solid var(--c-border); }
 .figure figcaption { margin-top: var(--s-2); color: var(--c-text-3); font-size: var(--fs-sm); }
+.figure--screenshot { max-width: 26rem; }
+
+.figure-pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 26rem);
+  gap: var(--s-6);
+  align-items: start;
+  margin-top: var(--s-7);
+}
 
 .link-list { display: grid; gap: var(--s-2); list-style: none; font-size: var(--fs-sm); }
 
@@ -1224,7 +1233,7 @@ figure + .spec-grid { margin-top: var(--s-7); }
   html:not(.js) .site-nav__list { padding: 0 0 var(--s-3); }
   html:not(.js) .nav-toggle { display: none; }
 
-  .hero__inner, .split, .feature, .programme, .result, .hardware-lead { grid-template-columns: minmax(0, 1fr); }
+  .hero__inner, .split, .feature, .programme, .result, .hardware-lead, .figure-pair { grid-template-columns: minmax(0, 1fr); }
   .hero__inner { gap: var(--s-7); }
   .areas, .card-grid, .platform-grid, .references, .risks { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .site-footer__top { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }

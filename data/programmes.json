@@ -71,11 +71,11 @@
       "abstract": "OpenWrt and LuCI for MediaTek ARM ONT hardware, built as a Bridge variant for standalone ONT units and an AIO variant for all-in-one gateways.",
       "summary": [
         "RemixWrt IIDX is an OpenWrt and LuCI distribution for MediaTek ARM-based ONT hardware. It adds ONT authentication, identity and OMCI topology pages, and keeps the stock image in one firmware bank for recovery.",
-        "It is built in two variants. Bridge targets standalone ONT units that connect to a separate router, such as the RemixONT Box development kit. AIO targets all-in-one ONT gateways with an integrated router and Wi-Fi, such as the Skyworth SK-G7220."
+        "It is built in two variants. Bridge targets standalone ONT units that connect to a separate router, such as the Remix ONT Box development kit. AIO targets all-in-one ONT gateways with an integrated router and Wi-Fi, such as the Skyworth SK-G7220."
       ],
       "facts": [
         { "label": "Silicon", "value": "MediaTek and Airoha ARM, including EN7581" },
-        { "label": "Hardware", "value": "RemixONT Box, Skyworth SK-G7220" },
+        { "label": "Hardware", "value": "Remix ONT Box, Skyworth SK-G7220" },
         { "label": "Status", "value": "Beta (r20)" },
         { "label": "Maintainers", "value": "Pururin Collective" }
       ],

@@ -76,7 +76,7 @@
     "technology": "GPON",
     "chipset": "Airoha EN7581",
     "featured": false,
-    "summary": "OpenWrt 25.12 and LuCI on MediaTek ARM ONT hardware, built as a Bridge variant for standalone ONT units such as the RemixONT Box and an AIO variant for gateways such as the Skyworth SK-G7220 (Airoha EN7581). Adds ONT authentication, identity and OMCI topology pages. One firmware bank keeps the stock image for recovery. Beta (r20).",
+    "summary": "OpenWrt 25.12 and LuCI on MediaTek ARM ONT hardware, built as a Bridge variant for standalone ONT units such as the Remix ONT Box and an AIO variant for gateways such as the Skyworth SK-G7220 (Airoha EN7581). Adds ONT authentication, identity and OMCI topology pages. One firmware bank keeps the stock image for recovery. Beta (r20).",
     "features": []
   },
   {

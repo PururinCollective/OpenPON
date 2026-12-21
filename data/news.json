@@ -1,5 +1,31 @@
 [
   {
+    "id": "remix-ont-pppoe-half-bridge",
+    "date": "December 2026",
+    "title": "PPPoE Half-Bridge on the Remix ONT Box",
+    "platform": "MediaTek ARM",
+    "status": "Experimental",
+    "level": "experimental",
+    "authors": "Anime4000, Ryukura, syahpian, Karen Zayn",
+    "body": [
+      "PPPoE Half-Bridge now runs on the Remix ONT Box as OpenWrt packages in RemixWrt IIDX. The ONT holds the PPPoE session, the MediaTek PPE adds and removes the PPPoE header in hardware, and the computer or router behind the ONT receives the session's public IPv4 address over DHCP.",
+      "The mode was developed in three stages. The first build was a RouterOS script on a MikroTik router, which held the PPPoE session and passed the address to a second MikroTik router behind it. The second build moved the session onto the ONT, where a shell script ran the PPPoE client and leased the address over DHCP. It was first shown on the Lowyat.NET forum on 23 September 2025: a computer received the address with a 255.255.255.255 mask and the link-local gateway 169.254.127.1, and a speed test recorded 2089.05 Mbit/s downstream.",
+      "The OpenWrt packages replace the script. They provide a classless static route (DHCP option 121) to a link gateway at 198.51.100.1, IPv6 by DHCPv6 prefix delegation, optional DHCP FORCERENEW and DHCPv6 Reconfigure, C and ucode backends, and a LuCI page.",
+      "In a test in December 2026, a laptop connected directly to the Remix ONT Box at 2.5 Gbit/s received the session address with gateway 198.51.100.1, together with a global IPv6 address. Speedtest by Ookla against a Telekom Malaysia server in Melaka recorded 2091.85 Mbit/s downstream and 1034.66 Mbit/s upstream, with 7 ms latency."
+    ],
+    "figure": {
+      "src": "assets/remix-ont-box-speedtest.jpg",
+      "width": 1600,
+      "height": 992,
+      "alt": "Photograph of the Remix ONT Box circuit board with its fibre and Ethernet cables, beside a laptop. The laptop shows a 2.5 Gbit/s Ethernet link, a DHCP lease with subnet mask 255.255.255.255 and gateway 198.51.100.1, and a Speedtest result of 2091.85 Mbit/s download, 1034.66 Mbit/s upload and 7 ms ping.",
+      "caption": "The Remix ONT Box in PPPoE Half-Bridge mode with a laptop on its 2.5 GbE port, December 2026. The hardware address and the public IPv4 and IPv6 addresses are redacted."
+    },
+    "links": [
+      { "label": "Lowyat.NET forum report, September 2025", "url": "https://forum.lowyat.net/index.php?showtopic=4925452&st=1620&p=112180364#entry112180364" },
+      { "label": "PururinCollective/pppoe-half-bridge", "url": "https://github.com/PururinCollective/pppoe-half-bridge" }
+    ]
+  },
+  {
     "id": "falc-on-hardware-pppoe",
     "date": "November 2026",
     "title": "Peter-PON: PPPoE in the Lantiq FALC ON Packet Engine",
