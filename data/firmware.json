@@ -5,7 +5,7 @@
     "technology": "GPON",
     "chipset": "RTL9601 · RTL9607DQ",
     "featured": true,
-    "summary": "Firmware family for Realtek GPON hardware. NIJIKA runs on the vendor firmware of RTL9601 sticks. NIJIKA-Luna moves the stick to an open base. NijikaWrt runs OpenWrt on a full ONT gateway.",
+    "summary": "Firmware family for Realtek GPON hardware, started in 2022 on the Realtek LUNA platform. NIJIKA runs on the vendor firmware of RTL9601 sticks. NIJIKA-Luna moves the stick to an open base. NijikaWrt runs OpenWrt on a full ONT gateway. NijikaWrt IIDX is planned to bring the MIPS and ARM lines onto OpenWrt together.",
     "features": [
       "Interoperates with major OLT vendors across regional operators",
       "VEIP (Virtual Ethernet Interface Point) support",
@@ -33,16 +33,23 @@
         "level": "experimental",
         "target": "D-Link DPN-FX3060V (A1), RTL9607DQ ONT",
         "base": "OpenWrt 25.12 and LuCI on the Realtek 5.10 kernel. Vendor stack keeps PON, OMCI and voice"
+      },
+      {
+        "name": "NijikaWrt IIDX",
+        "status": "In development",
+        "level": "dev",
+        "target": "MIPS SFP sticks and ARM ONT gateways",
+        "base": "OpenWrt, merging the Nijika Luna and NijikaWrt lines"
       }
     ]
   },
   {
-    "name": "Peter-Pon",
-    "authors": "Pedro Teixeira, Штеуд, wackejohn",
+    "name": "Peter-PON",
+    "authors": "Pedro Teixeira, Daniil, wackejohn",
     "technology": "GPON",
-    "chipset": "Lantiq Falcon",
+    "chipset": "Lantiq FALC ON",
     "featured": false,
-    "summary": "Firmware for Lantiq Falcon GPON SFP sticks. Includes a reverse engineered Packet Engine with hardware PPPoE. PPPoE Half-Bridge is planned.",
+    "summary": "Firmware for Lantiq FALC ON GPON SFP sticks. Includes a reverse engineered Packet Engine with hardware PPPoE. PPPoE Half-Bridge is planned. Ports to Realtek LUNA SFP sticks and to the 8311 XGS-PON platform are in development.",
     "features": []
   },
   {
@@ -69,7 +76,7 @@
     "technology": "GPON",
     "chipset": "Airoha EN7581",
     "featured": false,
-    "summary": "OpenWrt 25.12 and LuCI on Airoha EN7581 ONT gateways, starting with the Skyworth SK-G7220. Adds ONT authentication, identity and OMCI topology pages. One firmware bank keeps the stock image for recovery. Beta (r20).",
+    "summary": "OpenWrt 25.12 and LuCI on MediaTek ARM ONT hardware, built as a Bridge variant for standalone ONT units such as the RemixONT Box and an AIO variant for gateways such as the Skyworth SK-G7220 (Airoha EN7581). Adds ONT authentication, identity and OMCI topology pages. One firmware bank keeps the stock image for recovery. Beta (r20).",
     "features": []
   },
   {

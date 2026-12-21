@@ -1,46 +1,26 @@
 <svg xmlns="http://www.w3.org/2000/svg" class="fhb" viewBox="0 0 1200 810" role="img" aria-labelledby="fhb-title fhb-desc" font-family="'Segoe UI Variable Text','Segoe UI',system-ui,-apple-system,'Helvetica Neue',sans-serif">
-  <title id="fhb-title">Falcon GPON SFP in PPPoE Half-Bridge</title>
-  <desc id="fhb-desc">The OLT carries a PPPoE session over fibre to a Lantiq Falcon GPON SFP stick. The stick's CPU handles PLOAM, OMCI and PPPoE signalling, and hands the PPPoE public IPv4 address to a Ubiquiti UDM SE over DHCP. The Packet Engine strips and adds the VLAN and PPPoE headers in hardware, so the router sees plain IPoE.</desc>
+  <title id="fhb-title">FALC ON GPON SFP in PPPoE Half-Bridge</title>
+  <desc id="fhb-desc">The OLT carries a PPPoE session over fibre to a Lantiq FALC ON GPON SFP stick. The stick's CPU handles PLOAM, OMCI and PPPoE signalling, and hands the PPPoE public IPv4 address to a Ubiquiti UDM SE over DHCP. The Packet Engine strips and adds the VLAN and PPPoE headers in hardware, so the router sees plain IPoE.</desc>
   <style>
-    /* OpenPON palette. The page loads this file as an img element, so css/style.css tokens
-       do not reach it; these values mirror them. */
+    /* OpenPON palette, light only. The page loads this file as an img element, so
+       css/style.css tokens do not reach it; these values mirror them. */
     .fhb {
-      --f-paper: #f7f8fc;
+      --f-paper: #f5f7fa;
       --f-surface: #ffffff;
-      --f-sunken: #eef1f8;
-      --f-ink: #0f172a;
-      --f-muted: #64748b;
-      --f-line: #e4e8f2;
-      --f-line-strong: #d5dbe9;
-      --f-pink: #7c3aed;
-      --f-pink-ink: #6d28d9;
-      --f-blue: #2563eb;
-      --f-blue-ink: #1d4ed8;
+      --f-sunken: #edf0f4;
+      --f-ink: #14181d;
+      --f-muted: #5a6470;
+      --f-line: #dde2e8;
+      --f-line-strong: #c2c9d2;
+      --f-pink: #52607a;
+      --f-pink-ink: #3b4659;
+      --f-blue: #0a58a8;
+      --f-blue-ink: #084887;
       --f-yellow: #d97706;
-      --f-yellow-ink: #b45309;
-      --f-teal: #0d9488;
-      --f-teal-ink: #0f766e;
+      --f-yellow-ink: #8a5300;
+      --f-teal: #0f766e;
+      --f-teal-ink: #115e59;
       --f-led: #16a34a;
-    }
-    @media (prefers-color-scheme: dark) {
-      .fhb {
-        --f-paper: #0e1424;
-        --f-surface: #121a2c;
-        --f-sunken: #0a0e1a;
-        --f-ink: #e8edf9;
-        --f-muted: #8494ae;
-        --f-line: #222d45;
-        --f-line-strong: #2e3a55;
-        --f-pink: #a78bfa;
-        --f-pink-ink: #c4b5fd;
-        --f-blue: #60a5fa;
-        --f-blue-ink: #93c5fd;
-        --f-yellow: #fbbf24;
-        --f-yellow-ink: #fbbf24;
-        --f-teal: #2dd4bf;
-        --f-teal-ink: #5eead4;
-        --f-led: #4ade80;
-      }
     }
     .fhb .fhb-bg { fill: var(--f-paper); }
     .fhb .fhb-card { fill: var(--f-surface); stroke: var(--f-line-strong); stroke-width: 1.5; }
@@ -90,7 +70,7 @@
   <rect class="fhb-bg" width="1200" height="810" rx="18"/>
 
   <!-- Heading -->
-  <text x="40" y="56" class="fhb-h1 fhb-ink">Falcon GPON SFP in PPPoE Half-Bridge</text>
+  <text x="40" y="56" class="fhb-h1 fhb-ink">FALC ON GPON SFP in PPPoE Half-Bridge</text>
   <text x="40" y="84" class="fhb-t15 fhb-muted">The stick terminates PPPoE in its Packet Engine and hands the public IPv4 address to the router over DHCP.</text>
 
   <!-- ===== OLT ===== -->
@@ -103,7 +83,7 @@
   <text x="58" y="454" class="fhb-t13 fhb-muted">behind it ends</text>
   <text x="58" y="472" class="fhb-t13 fhb-muted">the PPPoE session</text>
 
-  <!-- PPPoE signalling path: Falcon CPU to BRAS -->
+  <!-- PPPoE signalling path: FALC ON CPU to BRAS -->
   <path class="fhb-ctl" d="M590 210 V194 H150 V294" marker-end="url(#fhb-a-pink)" marker-start="url(#fhb-a-pink)"/>
   <text x="160" y="186" class="fhb-t12 fhb-pink">PPPoE session to BRAS</text>
 
@@ -115,11 +95,11 @@
   <text x="260" y="424" text-anchor="middle" class="fhb-t12 fhb-muted">PPPoE in</text>
   <text x="260" y="440" text-anchor="middle" class="fhb-t12 fhb-muted">VLAN + GEM</text>
 
-  <!-- ===== Falcon SFP ===== -->
+  <!-- ===== FALC ON SFP ===== -->
   <text x="310" y="108" class="fhb-tag fhb-yellow">SUBSCRIBER · OPEN FIRMWARE</text>
   <rect class="fhb-card-falcon" x="310" y="120" width="560" height="380" rx="16"/>
   <circle class="fhb-led" cx="846" cy="146" r="5"/>
-  <text x="334" y="154" class="fhb-h2 fhb-ink">Falcon GPON SFP ONU</text>
+  <text x="334" y="154" class="fhb-h2 fhb-ink">FALC ON GPON SFP ONU</text>
   <text x="334" y="175" class="fhb-t13 fhb-muted">Lantiq FALC ON SoC</text>
 
   <!-- Control plane -->
@@ -181,7 +161,7 @@
   <text x="40" y="576" class="fhb-h2 fhb-ink">What the Packet Engine does to every frame</text>
 
   <text x="40" y="618" class="fhb-b13 fhb-ink">Fibre side</text>
-  <text x="40" y="636" class="fhb-t12 fhb-muted">OLT ↔ Falcon</text>
+  <text x="40" y="636" class="fhb-t12 fhb-muted">OLT ↔ FALC ON</text>
   <g>
     <rect class="fhb-seg fhb-seg-eth" x="230" y="600" width="110" height="44"/>
     <rect class="fhb-seg fhb-seg-ovh" x="340" y="600" width="80" height="44"/>
@@ -204,7 +184,7 @@
   </g>
 
   <text x="40" y="680" class="fhb-b13 fhb-ink">Router side</text>
-  <text x="40" y="698" class="fhb-t12 fhb-muted">Falcon ↔ UDM SE</text>
+  <text x="40" y="698" class="fhb-t12 fhb-muted">FALC ON ↔ UDM SE</text>
   <g>
     <rect class="fhb-seg fhb-seg-eth" x="230" y="662" width="110" height="44"/>
     <rect class="fhb-seg-gone" x="342" y="664" width="236" height="40" rx="4"/>
@@ -222,5 +202,5 @@
   <text x="40" y="738" class="fhb-t13 fhb-muted">Upstream is the mirror image: the PE inserts the PPPoE session ID and the VLAN tag. MTU 1492 reaches the router in DHCP option 26.</text>
 
   <line x1="40" y1="760" x2="1160" y2="760" stroke="var(--f-line)" stroke-width="1"/>
-  <text x="40" y="786" class="fhb-t12 fhb-muted">Status, November 2026: hardware PPPoE runs on an OLT emulator; Half-Bridge mode is planned. Packet Engine reverse engineered by the Peter-Pon team.</text>
+  <text x="40" y="786" class="fhb-t12 fhb-muted">Status, November 2026: hardware PPPoE runs on an OLT emulator; Half-Bridge mode is planned. Packet Engine reverse engineered by the Peter-PON team.</text>
 </svg>

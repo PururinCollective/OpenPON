@@ -1,0 +1,96 @@
+{
+  "programmes": [
+    {
+      "id": "nijika",
+      "name": "NIJIKA",
+      "platform": "Realtek LUNA",
+      "since": "2022",
+      "abstract": "Firmware for Realtek PON silicon, from MIPS SFP sticks to ARM ONT gateways. Both lines are planned to converge on OpenWrt in NijikaWrt IIDX.",
+      "summary": [
+        "NIJIKA is the firmware programme for Realtek PON silicon. It started in 2022 on the Realtek LUNA platform and branched into two lines: MIPS-based SFP sticks and ARM-based ONT gateways.",
+        "The SFP line continues as Nijika Luna. The ONT line continues as NijikaWrt, which runs OpenWrt and LuCI on a full ONT gateway. Both lines are planned to merge in NijikaWrt IIDX, which brings the MIPS platform into the OpenWrt family."
+      ],
+      "facts": [
+        { "label": "Silicon", "value": "Realtek RTL9601CI, RTL9601D, RTL9607DQ" },
+        { "label": "Base", "value": "Realtek LUNA platform" },
+        { "label": "Maintainers", "value": "Anime4000, rajkosto, stich86, O3, et al." }
+      ],
+      "links": [
+        { "label": "RTL960x repository", "url": "https://github.com/Anime4000/RTL960x" },
+        { "label": "Nijika UI for RTL9601", "url": "https://github.com/PururinCollective/rtl9601-nijika-ui" },
+        { "label": "NijikaWrt for D-Link DPN-FX3060V", "url": "https://github.com/PururinCollective/dpn-fx3060v-a1-openwrt" }
+      ],
+      "tree": [
+        { "nodes": [ { "name": "NIJIKA Firmware", "note": "2022 \u00b7 Realtek LUNA base" } ] },
+        { "nodes": [
+          { "name": "MIPS / SFP", "note": "SFP sticks" },
+          { "name": "ARM ONT", "note": "ONT gateways" }
+        ] },
+        { "nodes": [
+          { "name": "LUNA", "note": "Nijika Luna" },
+          { "name": "WRT", "note": "NijikaWrt" }
+        ] },
+        { "via": "MIPS joins the OpenWrt family", "nodes": [
+          { "name": "NijikaWrt IIDX", "note": "MIPS + ARM", "status": "In development", "level": "dev" }
+        ] }
+      ],
+      "caption": "NIJIKA lineage. The MIPS SFP line (Nijika Luna) and the ARM ONT line (NijikaWrt) are planned to merge into NijikaWrt IIDX."
+    },
+    {
+      "id": "peter-pon",
+      "name": "Peter-PON",
+      "platform": "Lantiq FALC ON",
+      "abstract": "Firmware for Lantiq FALC ON GPON SFP sticks with hardware PPPoE in the Packet Engine. Ports to Realtek LUNA and the 8311 XGS-PON platform are in development.",
+      "summary": [
+        "Peter-PON is the firmware programme for GPON SFP sticks on the Lantiq FALC ON system-on-chip. The team reverse engineered the FALC ON Packet Engine, which allows PPPoE to run in hardware on the stick.",
+        "The programme is extending to two further SFP platforms: Realtek LUNA, and the 8311 XGS-PON platform, on which wackejohn is working."
+      ],
+      "facts": [
+        { "label": "Silicon", "value": "Lantiq FALC ON; Realtek LUNA and 8311 in development" },
+        { "label": "Hardware", "value": "Huawei MA5671A, Nokia G-010S-P, Nokia G-010S-A" },
+        { "label": "Maintainers", "value": "Pedro Teixeira, Daniil, wackejohn" }
+      ],
+      "links": [
+        { "label": "Peter-PON OpenWrt for FALC ON", "url": "https://github.com/metal-stress/peter-pon-openwrt-falcon" }
+      ],
+      "tree": [
+        { "nodes": [ { "name": "Peter-PON", "note": "Lantiq FALC ON base" } ] },
+        { "nodes": [ { "name": "SFP", "note": "Stick form factor" } ] },
+        { "nodes": [
+          { "name": "FALC ON", "note": "GPON" },
+          { "name": "LUNA", "note": "GPON", "status": "In development", "level": "dev" },
+          { "name": "8311", "note": "XGS-PON", "status": "In development", "level": "dev" }
+        ] }
+      ],
+      "caption": "Peter-PON platforms. FALC ON is the original platform. The LUNA and 8311 ports are in development."
+    },
+    {
+      "id": "remixwrt",
+      "name": "RemixWrt IIDX",
+      "platform": "MediaTek ARM",
+      "abstract": "OpenWrt and LuCI for MediaTek ARM ONT hardware, built as a Bridge variant for standalone ONT units and an AIO variant for all-in-one gateways.",
+      "summary": [
+        "RemixWrt IIDX is an OpenWrt and LuCI distribution for MediaTek ARM-based ONT hardware. It adds ONT authentication, identity and OMCI topology pages, and keeps the stock image in one firmware bank for recovery.",
+        "It is built in two variants. Bridge targets standalone ONT units that connect to a separate router, such as the RemixONT Box development kit. AIO targets all-in-one ONT gateways with an integrated router and Wi-Fi, such as the Skyworth SK-G7220."
+      ],
+      "facts": [
+        { "label": "Silicon", "value": "MediaTek and Airoha ARM, including EN7581" },
+        { "label": "Hardware", "value": "RemixONT Box, Skyworth SK-G7220" },
+        { "label": "Status", "value": "Beta (r20)" },
+        { "label": "Maintainers", "value": "Pururin Collective" }
+      ],
+      "links": [
+        { "label": "RemixWrt IIDX for Skyworth SK-G7220", "url": "https://github.com/PururinCollective/sk-g7220-openwrt" }
+      ],
+      "tree": [
+        { "nodes": [ { "name": "RemixWrt IIDX", "note": "MediaTek ARM ONT" } ] },
+        { "nodes": [
+          { "name": "Bridge", "note": "Standalone ONT" },
+          { "name": "AIO", "note": "All-in-one gateway" }
+        ] }
+      ],
+      "caption": "RemixWrt IIDX variants: Bridge for standalone ONT units, AIO for all-in-one ONT gateways."
+    }
+  ],
+  "others": ["CatOS", "8311 Firmware", "ZRV OS", "CA8271x Firmware"]
+}

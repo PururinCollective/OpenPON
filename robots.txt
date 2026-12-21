@@ -12,5 +12,6 @@ Allow: /
 # Source material that ships in the repo but is not part of the site.
 Disallow: /assets/*.md$
 Disallow: /assets/*.old$
+Disallow: /tools/
 
 Sitemap: https://openpon.org/sitemap.xml

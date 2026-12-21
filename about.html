@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>About | Open PON Foundation</title>
+<meta name="description" content="Mission, scope and principles of Open PON Foundation, a vendor-neutral volunteer effort for open, interoperable passive optical networking.">
+<link rel="canonical" href="https://openpon.org/about.html">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="version" content="2026.12.21.1">
+<meta name="author" content="Open PON Foundation">
+<meta name="theme-color" content="#ffffff">
+<meta name="color-scheme" content="light">
+
+<link rel="icon" href="assets/logo-mark.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/og-cover.png">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Open PON Foundation">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="About the Foundation">
+<meta property="og:description" content="Mission, scope and principles of Open PON Foundation.">
+<meta property="og:url" content="https://openpon.org/about.html">
+<meta property="og:image" content="https://openpon.org/assets/og-cover.png">
+<meta property="og:image:width" content="1024">
+<meta property="og:image:height" content="512">
+<meta property="og:image:alt" content="Open PON Foundation logo with the tagline: Opening the future of network connectivity">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="About the Foundation">
+<meta name="twitter:description" content="Mission, scope and principles of Open PON Foundation.">
+<meta name="twitter:image" content="https://openpon.org/assets/og-cover.png">
+
+<link rel="stylesheet" href="css/style.css?v=2026.12.21.1">
+<script>document.documentElement.className += ' js';</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "AboutPage",
+  "@id": "https://openpon.org/about.html",
+  "url": "https://openpon.org/about.html",
+  "name": "About the Foundation",
+  "isPartOf": { "@id": "https://openpon.org/#website" },
+  "about": { "@id": "https://openpon.org/#organization" },
+  "breadcrumb": {
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://openpon.org/" },
+      { "@type": "ListItem", "position": 2, "name": "About", "item": "https://openpon.org/about.html" }
+    ]
+  }
+}
+</script>
+</head>
+<body>
+
+<!-- layout:header -->
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<header class="site-header">
+  <div class="container site-header__inner">
+    <a class="brand" href="./">
+      <img class="brand__mark" src="assets/logo-mark.svg" alt="" width="36" height="36">
+      <span class="brand__text">
+        <span class="brand__name">Open PON</span>
+        <span class="brand__sub">Foundation</span>
+      </span>
+    </a>
+
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+      <svg class="nav-toggle__open" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M3 5.5h14M3 10h14M3 14.5h14"/></svg>
+      <svg class="nav-toggle__close" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M5 5l10 10M15 5L5 15"/></svg>
+      <span>Menu</span>
+    </button>
+
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <ul class="site-nav__list">
+        <li><a href="about.html" aria-current="page">About</a></li>
+        <li><a href="programmes.html">Programmes</a></li>
+        <li><a href="pppoe-half-bridge.html">PPPoE Half-Bridge</a></li>
+        <li><a href="deployments.html">Deployments</a></li>
+        <li><a href="community.html">Community</a></li>
+        <li><a href="news.html">News</a></li>
+        <li class="site-nav__notice"><a href="responsible-use.html">Responsible Use</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<!-- /layout:header -->
+
+<main id="main">
+
+  <div class="page-header">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="./">Home</a></li>
+          <li><span aria-current="page">About</span></li>
+        </ol>
+      </nav>
+      <h1>About the Foundation</h1>
+      <p class="lede">
+        Open PON Foundation is a vendor-neutral, volunteer effort dedicated to open,
+        interoperable passive optical networking. It coordinates firmware development,
+        technical research and documentation for GPON and XGS-PON equipment.
+      </p>
+    </div>
+  </div>
+
+  <nav class="toc" aria-label="On this page">
+    <div class="container">
+      <span class="toc__label">On this page</span>
+      <ul>
+        <li><a href="#mission">Mission</a></li>
+        <li><a href="#scope">Scope</a></li>
+        <li><a href="#principles">Principles</a></li>
+        <li><a href="#alignment">Aligned principles</a></li>
+        <li><a href="#organisation">How the Foundation works</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <section class="section" id="mission" aria-labelledby="mission-title">
+    <div class="container split">
+      <div class="prose">
+        <p class="kicker">Purpose</p>
+        <h2 id="mission-title">Mission</h2>
+        <p>The Foundation works toward passive optical network equipment that its owners can
+           inspect, configure and replace, and that interoperates across vendors. It pursues
+           this through open-source software, published research and documentation that remains
+           available over the long term.</p>
+        <p>PON access networks are assembled from vendor-specific components. The internals of
+           PON system-on-chip devices, and the vendor-specific extensions to the OMCI management
+           protocol, are generally not publicly documented. Subscriber equipment is often
+           limited to what a single operator or vendor chooses to support.</p>
+        <p>The Foundation's programmes study this equipment and publish what they learn as
+           source code and documentation, so that interoperability does not depend on any one
+           vendor's continued support.</p>
+      </div>
+
+      <aside class="notice notice--info" aria-labelledby="identity-title">
+        <p class="notice__title" id="identity-title">Vendor neutrality</p>
+        <p>The Foundation's identity is not tied to a single chipset vendor, equipment
+           manufacturer, firmware project or software ecosystem. Work is organised by platform,
+           and any platform with an active maintainer is in scope.</p>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section section--subtle" id="scope" aria-labelledby="scope-title">
+    <div class="container">
+      <header class="section-head">
+        <p class="kicker">Scope</p>
+        <h2 id="scope-title">Scope of work</h2>
+        <p class="lede">
+          The Foundation's work spans the access segment between the operator's optical line
+          terminal and the subscriber's router.
+        </p>
+      </header>
+
+      <div class="split">
+        <dl class="facts">
+          <dt>Technologies</dt>
+          <dd>GPON (ITU-T G.984) and XGS-PON (ITU-T G.9807.1)</dd>
+          <dt>Equipment</dt>
+          <dd>SFP and SFP+ ONT sticks, ONT gateways, and the routers and switches that host them</dd>
+          <dt>Silicon platforms</dt>
+          <dd>Lantiq FALC ON; Realtek LUNA (RTL9601, RTL9602, RTL9607DQ); MediaTek and Airoha
+              ARM (EN7581); the 8311 XGS-PON platform; CA8271x</dd>
+          <dt>Software</dt>
+          <dd>Vendor firmware modifications, open base systems, OpenWrt distributions and
+              supporting tools</dd>
+          <dt>Activities</dt>
+          <dd>Development, interoperability testing, reverse engineering, documentation and
+              preservation</dd>
+        </dl>
+
+        <div class="prose">
+          <p>Programmes are maintained in public repositories by the developers who carry out
+             the work. The Foundation coordinates between them, records interoperability results
+             reported from the field, and lists the hardware, suppliers and operators involved.</p>
+          <p><a class="link-arrow" href="programmes.html">Development programmes</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="principles" aria-labelledby="principles-title">
+    <div class="container">
+      <header class="section-head">
+        <p class="kicker">Principles</p>
+        <h2 id="principles-title">Guiding principles</h2>
+        <p class="lede">Six principles guide what the Foundation lists, recommends and develops.</p>
+      </header>
+
+      <dl class="principles">
+        <div>
+          <dt>Vendor neutrality</dt>
+          <dd>No chipset vendor, equipment manufacturer or operator receives preferential
+              treatment. Projects are listed on technical merit and on the evidence reported
+              from deployments.</dd>
+        </div>
+        <div>
+          <dt>Interoperability</dt>
+          <dd>Firmware is tested against OLTs from multiple vendors. OMCI, VLAN and
+              vendor-specific managed entity handling is part of each project's scope.</dd>
+        </div>
+        <div>
+          <dt>User-owned equipment</dt>
+          <dd>The ONT is subscriber equipment. The subscriber selects, configures and replaces
+              the ONT and the router, within the terms of service of the operator.</dd>
+        </div>
+        <div>
+          <dt>Privacy</dt>
+          <dd>Listed firmware has no vendor cloud service and no telemetry. Where an operator
+              requires TR-069, the firmware emulates the management endpoint and does not report
+              subscriber data.</dd>
+        </div>
+        <div>
+          <dt>Open documentation</dt>
+          <dd>Guides, tooling and supplier lists are public. Flashing and configuration use
+              standard hardware such as a CH341A programmer.</dd>
+        </div>
+        <div>
+          <dt>Responsibility</dt>
+          <dd>PON is a shared medium, and one misbehaving ONU affects every subscriber on the same
+              splitter. The Foundation does not support unplanned deployment on live networks.
+              <a href="responsible-use.html">Responsible Use notice</a>.</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="section section--subtle" id="alignment" aria-labelledby="alignment-title">
+    <div class="container">
+      <header class="section-head">
+        <p class="kicker">Context</p>
+        <h2 id="alignment-title">Aligned principles</h2>
+        <p class="lede">
+          The Foundation's principles correspond to positions published by three established
+          organisations. Open PON Foundation is independent and is not affiliated with or
+          endorsed by them.
+        </p>
+      </header>
+
+      <ul class="references">
+        <li>
+          <h3>Electronic Frontier Foundation</h3>
+          <p class="reference__theme">User rights and privacy</p>
+          <p>Owners can inspect, repair and control the hardware they purchase, and traffic on
+             the subscriber connection stays private.</p>
+        </li>
+        <li>
+          <h3>Open Networking Foundation</h3>
+          <p class="reference__theme">Open, disaggregated networks</p>
+          <p>Open PON standards and interoperable, software-defined access in place of networks
+             defined end to end by one vendor.</p>
+        </li>
+        <li>
+          <h3>Linux Foundation</h3>
+          <p class="reference__theme">Open collaboration</p>
+          <p>Neutral coordination, shared engineering and open-source development for
+             long-lived infrastructure.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" id="organisation" aria-labelledby="organisation-title">
+    <div class="container split">
+      <div class="prose">
+        <p class="kicker">Organisation</p>
+        <h2 id="organisation-title">How the Foundation works</h2>
+        <p>Open PON Foundation is a volunteer effort. Each programme is maintained by its own
+           developers, who publish source code and documentation in the programme's
+           repositories.</p>
+        <p>Contributors are credited by name. Programme leads maintain a firmware project or a
+           silicon platform. Developers, testers and reverse engineers contribute code,
+           interoperability data and analysis.</p>
+        <p>Operators, integrators and technology companies support the effort in production
+           networks. Regional suppliers are listed by the scope of service they provide, from
+           managed deployment to voluntary community supply.</p>
+      </div>
+
+      <div class="card">
+        <p class="card__meta">Further reading</p>
+        <ul class="link-list">
+          <li><a class="link-arrow" href="community.html">Contributors and supporting organisations</a></li>
+          <li><a class="link-arrow" href="deployments.html#suppliers">Regional suppliers</a></li>
+          <li><a class="link-arrow" href="news.html">Development updates</a></li>
+          <li><a class="link-arrow" href="responsible-use.html">Responsible Use notice</a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- layout:prefooter -->
+<aside class="prefooter" aria-label="Responsible use">
+  <div class="container prefooter__inner">
+    <p class="prefooter__title">Responsible use</p>
+    <p>PON is a shared medium. One misconfigured ONU can disrupt every subscriber on the same
+       optical splitter. Read the notice before connecting custom equipment to a live network.</p>
+    <a class="link-arrow" href="responsible-use.html">Responsible Use notice</a>
+  </div>
+</aside>
+<!-- /layout:prefooter -->
+
+<!-- layout:footer -->
+<footer class="site-footer">
+  <div class="container site-footer__top">
+    <div class="site-footer__about">
+      <a class="brand" href="./">
+        <img class="brand__mark" src="assets/logo-mark.svg" alt="" width="36" height="36" loading="lazy">
+        <span class="brand__text">
+          <span class="brand__name">Open PON</span>
+          <span class="brand__sub">Foundation</span>
+        </span>
+      </a>
+      <p>A vendor-neutral, volunteer effort for open, interoperable and privacy-respecting passive
+         optical networking.</p>
+    </div>
+
+    <nav class="site-footer__nav" aria-label="Footer">
+      <div>
+        <h2 class="site-footer__heading">Foundation</h2>
+        <ul>
+          <li><a href="about.html">About</a></li>
+          <li><a href="about.html#principles">Principles</a></li>
+          <li><a href="community.html">Community</a></li>
+          <li><a href="news.html">News</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="site-footer__heading">Programmes</h2>
+        <ul>
+          <li><a href="programmes.html">Development programmes</a></li>
+          <li><a href="programmes.html#firmware">Firmware catalogue</a></li>
+          <li><a href="pppoe-half-bridge.html">PPPoE Half-Bridge</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="site-footer__heading">Deployments</h2>
+        <ul>
+          <li><a href="deployments.html#countries">Countries</a></li>
+          <li><a href="deployments.html#hardware">Host hardware</a></li>
+          <li><a href="deployments.html#suppliers">Regional suppliers</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="site-footer__heading">Resources</h2>
+        <ul>
+          <li><a href="responsible-use.html">Responsible Use</a></li>
+          <li><a class="is-external" href="https://hack-gpon.org/" rel="external">hack-gpon.org</a></li>
+          <li><a class="is-external" href="https://github.com/Anime4000/RTL960x" rel="external">RTL960x on GitHub</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <div class="site-footer__sponsor">
+      <h2 class="site-footer__heading">Sponsors and support</h2>
+      <a href="https://perfect.my" rel="external">
+        <img src="assets/perfect.png" alt="Perfect Network" width="851" height="315" loading="lazy" decoding="async">
+      </a>
+      <p>Sponsored by Perfect Network</p>
+    </div>
+  </div>
+
+  <div class="container site-footer__base">
+    <p>&copy; <span data-year>2026</span> Open PON Foundation &middot; openpon.org</p>
+    <p>Open networking requires responsibility.</p>
+  </div>
+</footer>
+<!-- /layout:footer -->
+
+<script src="js/main.js?v=2026.12.21.1"></script>
+</body>
+</html>

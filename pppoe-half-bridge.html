@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>PPPoE Half-Bridge | Open PON Foundation</title>
+<meta name="description" content="PPPoE Half-Bridge keeps the PPPoE session on the ONT and hands the public IPv4 address to the router over DHCP, so the router runs a plain IPoE WAN with hardware offload.">
+<link rel="canonical" href="https://openpon.org/pppoe-half-bridge.html">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="version" content="2026.12.21.1">
+<meta name="author" content="Open PON Foundation">
+<meta name="theme-color" content="#ffffff">
+<meta name="color-scheme" content="light">
+
+<link rel="icon" href="assets/logo-mark.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/og-cover.png">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Open PON Foundation">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="PPPoE Half-Bridge">
+<meta property="og:description" content="The ONT keeps the PPPoE session in its packet engine and hands the public IPv4 address to the router over DHCP.">
+<meta property="og:url" content="https://openpon.org/pppoe-half-bridge.html">
+<meta property="og:image" content="https://openpon.org/assets/og-cover.png">
+<meta property="og:image:width" content="1024">
+<meta property="og:image:height" content="512">
+<meta property="og:image:alt" content="Open PON Foundation logo with the tagline: Opening the future of network connectivity">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="PPPoE Half-Bridge">
+<meta name="twitter:description" content="The ONT keeps the PPPoE session in its packet engine and hands the public IPv4 address to the router over DHCP.">
+<meta name="twitter:image" content="https://openpon.org/assets/og-cover.png">
+
+<link rel="stylesheet" href="css/style.css?v=2026.12.21.1">
+<script>document.documentElement.className += ' js';</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "@id": "https://openpon.org/pppoe-half-bridge.html",
+  "url": "https://openpon.org/pppoe-half-bridge.html",
+  "headline": "PPPoE Half-Bridge",
+  "description": "The ONT keeps the PPPoE session in its packet engine and hands the public IPv4 address to the router over DHCP.",
+  "isPartOf": { "@id": "https://openpon.org/#website" },
+  "publisher": { "@id": "https://openpon.org/#organization" },
+  "inLanguage": "en-GB",
+  "about": ["PPPoE", "Passive optical network", "DHCP", "Hardware offload", "OpenWrt"],
+  "breadcrumb": {
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://openpon.org/" },
+      { "@type": "ListItem", "position": 2, "name": "PPPoE Half-Bridge", "item": "https://openpon.org/pppoe-half-bridge.html" }
+    ]
+  }
+}
+</script>
+</head>
+<body>
+
+<!-- layout:header -->
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<header class="site-header">
+  <div class="container site-header__inner">
+    <a class="brand" href="./">
+      <img class="brand__mark" src="assets/logo-mark.svg" alt="" width="36" height="36">
+      <span class="brand__text">
+        <span class="brand__name">Open PON</span>
+        <span class="brand__sub">Foundation</span>
+      </span>
+    </a>
+
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+      <svg class="nav-toggle__open" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M3 5.5h14M3 10h14M3 14.5h14"/></svg>
+      <svg class="nav-toggle__close" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M5 5l10 10M15 5L5 15"/></svg>
+      <span>Menu</span>
+    </button>
+
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <ul class="site-nav__list">
+        <li><a href="about.html">About</a></li>
+        <li><a href="programmes.html">Programmes</a></li>
+        <li><a href="pppoe-half-bridge.html" aria-current="page">PPPoE Half-Bridge</a></li>
+        <li><a href="deployments.html">Deployments</a></li>
+        <li><a href="community.html">Community</a></li>
+        <li><a href="news.html">News</a></li>
+        <li class="site-nav__notice"><a href="responsible-use.html">Responsible Use</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<!-- /layout:header -->
+
+<main id="main">
+
+  <div class="page-header">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="./">Home</a></li>
+          <li><span aria-current="page">PPPoE Half-Bridge</span></li>
+        </ol>
+      </nav>
+      <h1>PPPoE Half-Bridge</h1>
+      <p class="lede">
+        PPPoE Half-Bridge keeps the PPPoE session on the ONT and hands the session's public IPv4
+        address to the router behind it over DHCP. The router runs a plain IPoE WAN, and PPPoE
+        encapsulation stays in the ONT's packet engine.
+      </p>
+      <dl class="facts">
+        <dt>Status</dt>
+        <dd><span class="status status--experimental">Experimental</span></dd>
+        <dt>Licence</dt>
+        <dd>GPL-2.0-only; LuCI application Apache-2.0</dd>
+        <dt>Repository</dt>
+        <dd><a href="https://github.com/PururinCollective/pppoe-half-bridge" rel="external">PururinCollective/pppoe-half-bridge</a></dd>
+      </dl>
+    </div>
+  </div>
+
+  <nav class="toc" aria-label="On this page">
+    <div class="container">
+      <span class="toc__label">On this page</span>
+      <ul>
+        <li><a href="#overview">Overview</a></li>
+        <li><a href="#operation">How it works</a></li>
+        <li><a href="#availability">Availability</a></li>
+        <li><a href="#configuration">Configuration</a></li>
+        <li><a href="#measurements">Measurements</a></li>
+        <li><a href="#limitations">Limitations</a></li>
+        <li><a href="#project">Project</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <section class="section" id="overview" aria-labelledby="overview-title">
+    <div class="container">
+      <div class="prose">
+      <h2 id="overview-title">Overview</h2>
+      <p>Many operators deliver GPON and XGS-PON service over PPPoE. In a conventional
+         installation the ONT bridges PPPoE frames to the subscriber's router, and the router
+         runs the PPPoE client. Every packet then carries a PPPoE and PPP header that the router
+         adds and removes, and every TCP connection needs its maximum segment size adjusted.</p>
+      <p>Routers that cannot offload PPPoE perform this work on the CPU. The project
+         documentation notes that many such routers reach their CPU limit below a 1 Gbit/s or
+         2.5 Gbit/s line rate when running PPPoE, while the same routers forward considerably
+         more traffic over plain IPoE.</p>
+      <p>PPPoE Half-Bridge moves the session to the ONT, where the packet engine performs the
+         encapsulation in hardware. The router receives an ordinary DHCP lease and routes plain
+         Ethernet frames, so its own hardware NAT and firewall offload operate as they do on an
+         IPoE connection.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--subtle" id="operation" aria-labelledby="operation-title">
+    <div class="container">
+      <header class="section-head">
+        <h2 id="operation-title">How it works</h2>
+        <p class="lede">The ONT divides the work between its CPU, which holds the session, and its
+           packet engine, which carries the traffic.</p>
+      </header>
+
+      <figure>
+        <ol class="path-diagram" aria-label="Data path from the operator to the subscriber router">
+          <li class="path-node">
+            <span class="path-node__role">Operator</span>
+            <h3>OLT and BNG</h3>
+            <ul>
+              <li>GPON or XGS-PON port</li>
+              <li>PPPoE session terminates at the BNG</li>
+            </ul>
+          </li>
+          <li class="path-link" aria-hidden="true"><span><b>Fibre</b><br>PPPoE</span></li>
+          <li class="path-node path-node--focus">
+            <span class="path-node__role">Subscriber ONT</span>
+            <h3>ONT in half-bridge mode</h3>
+            <ul>
+              <li>PPPoE client on the CPU</li>
+              <li>DHCP server leases the session address as a /32</li>
+              <li>Packet engine adds and removes PPPoE headers in hardware</li>
+              <li>No NAT on the ONT</li>
+            </ul>
+          </li>
+          <li class="path-link" aria-hidden="true"><span><b>Ethernet</b><br>plain IPoE</span></li>
+          <li class="path-node">
+            <span class="path-node__role">Subscriber router</span>
+            <h3>Router</h3>
+            <ul>
+              <li>WAN as DHCP client, MTU 1492</li>
+              <li>NAT and firewall with hardware offload</li>
+              <li>IPv6 prefix by DHCPv6-PD</li>
+            </ul>
+          </li>
+        </ol>
+        <figcaption class="map__caption">
+          <span>The router never sees a PPPoE header. Traffic between the ONT and the router is
+          ordinary Ethernet with IPv4 and IPv6.</span>
+        </figcaption>
+      </figure>
+
+      <div class="spec-grid">
+        <article class="spec">
+          <h3>Address hand-off</h3>
+          <p>The ONT's DHCP server leases the PPPoE session address to the router as a /32. A
+             classless static route (DHCP option 121) points to a link gateway at 198.51.100.1,
+             an address from the RFC 5737 documentation range, and the default route follows it.
+             The default lease time is 300 seconds.</p>
+        </article>
+        <article class="spec">
+          <h3>Packet engine</h3>
+          <p>The first packets of a flow pass through the CPU. The flow is then bound in
+             hardware, where the Realtek FC flow engine or the MediaTek PPE adds and removes the
+             PPPoE header and forwards at layer 3. Address translation and firewalling remain on
+             the router.</p>
+        </article>
+        <article class="spec">
+          <h3>IPv6</h3>
+          <p>The ONT requests a delegated prefix from the operator over DHCPv6 (IA_PD) and
+             delegates it to the router. Router advertisements are sent from fe80::1 and carry the
+             DNS servers and the MTU.</p>
+        </article>
+        <article class="spec">
+          <h3>Session changes</h3>
+          <p>When the PPPoE session drops, the ONT takes the port link down and the router
+             requests a new lease when the link returns. With the reconfigure option enabled, the
+             ONT sends DHCP FORCERENEW and DHCPv6 Reconfigure messages and the link stays up.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="availability" aria-labelledby="availability-title">
+    <div class="container">
+      <header class="section-head">
+        <h2 id="availability-title">Platform availability</h2>
+        <p class="lede">
+          Availability of PPPoE Half-Bridge by platform. Platforms marked as not yet available
+          are in development or planned by their programme.
+        </p>
+      </header>
+      <div data-render="halfbridge"><p class="loading">Loading availability&hellip;</p></div>
+    </div>
+  </section>
+
+  <section class="section section--subtle" id="configuration" aria-labelledby="configuration-title">
+    <div class="container split">
+      <div class="prose">
+        <h2 id="configuration-title">Configuration</h2>
+        <h3>Router</h3>
+        <ul>
+          <li>WAN interface as a DHCP client (IPoE).</li>
+          <li>DHCPv6 client with prefix delegation for IPv6.</li>
+          <li>WAN MTU of 1492 bytes, the PPP MTU of the session.</li>
+          <li>Traffic shaping on the router. Flows bound in the ONT's hardware path bypass
+              queueing disciplines on the ONT.</li>
+        </ul>
+        <h3>ONT</h3>
+        <p>On OpenWrt-based firmware the mode is provided by the <code>halfbridge</code> package,
+           with a C backend (<code>halfbridge-c</code>) or a ucode backend
+           (<code>halfbridge-ucode</code>). Settings are kept in
+           <code>/etc/config/halfbridge</code>, the state is shown by
+           <code>halfbridge status</code>, and <code>luci-app-halfbridge</code> adds a page under
+           Network in LuCI.</p>
+      </div>
+
+      <aside class="notice notice--info" aria-labelledby="config-note-title">
+        <p class="notice__title" id="config-note-title">Addressing</p>
+        <p>Without a routed subnet, one router is expected per port and receives the session
+           address. With a routed subnet, each router receives one address from it. Subnets from
+           /24 to /30 are accepted.</p>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section" id="measurements" aria-labelledby="measurements-title">
+    <div class="container">
+      <header class="section-head">
+        <h2 id="measurements-title">Measurements</h2>
+        <p class="lede">
+          Results published in the project documentation, measured on the firmware projects that
+          implement the mode. Throughput at 2.5 Gbit/s has not been measured on either unit.
+        </p>
+      </header>
+      <div class="table-wrap">
+        <table class="table table--stack">
+          <thead>
+            <tr><th scope="col">Hardware path</th><th scope="col">Unit</th><th scope="col">Date</th><th scope="col">Result</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Realtek FC flow engine</th>
+              <td data-label="Unit">D-Link DPN-FX3060V (B1), NijikaWrt</td>
+              <td data-label="Date">15 December 2026</td>
+              <td data-label="Result">253 to 320 Mbit/s downstream with the CPU mostly idle; 160 to 215 Mbit/s on the CPU-only path</td>
+            </tr>
+            <tr>
+              <th scope="row">MediaTek PPE</th>
+              <td data-label="Unit">RemixWrt IIDX ONT</td>
+              <td data-label="Date">17 December 2026</td>
+              <td data-label="Result">935 Mbit/s upstream and 927 Mbit/s downstream TCP, through a 1 GbE client</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="section-foot">
+        Source: <a href="https://github.com/PururinCollective/pppoe-half-bridge/blob/main/docs/ACCELERATION.md" rel="external">ACCELERATION.md</a>
+        in the project repository.
+      </p>
+    </div>
+  </section>
+
+  <section class="section section--subtle" id="limitations" aria-labelledby="limitations-title">
+    <div class="container">
+      <div class="prose">
+      <h2 id="limitations-title">Requirements and limitations</h2>
+      <ul>
+        <li>The repository is labelled experimental. Its packages have been tested on a host in
+            network namespaces; the device measurements above come from the firmware projects
+            that implement the mode.</li>
+        <li>The first address a router receives is kept as a static lease for its MAC address
+            until the lease table is cleared or the ONT restarts.</li>
+        <li>DHCP FORCERENEW and DHCPv6 Reconfigure have been tested only with RouterOS 7.25.3
+            (CHR). Routers that do not request them fall back to the link-down method.</li>
+        <li>On the MediaTek PPE, a bound UDP flow can exceed the PPP MTU and be dropped by the
+            operator. A router WAN MTU of 1492 bytes prevents this.</li>
+        <li>CAKE or fq_codel on the ONT requires the hardware path to be disabled. Shaping on the
+            router is recommended instead.</li>
+        <li>PPPoE Half-Bridge changes the subscriber side of the ONT only. The responsibilities
+            set out in the <a href="responsible-use.html">Responsible Use notice</a> apply to the
+            optical side in full.</li>
+      </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="project" aria-labelledby="project-title">
+    <div class="container split">
+      <div>
+        <header class="section-head">
+          <h2 id="project-title">Project information</h2>
+        </header>
+        <dl class="facts">
+          <dt>Repository</dt>
+          <dd><a href="https://github.com/PururinCollective/pppoe-half-bridge" rel="external">github.com/PururinCollective/pppoe-half-bridge</a></dd>
+          <dt>Licence</dt>
+          <dd>GPL-2.0-only. The LuCI application is licensed Apache-2.0.</dd>
+          <dt>Lead</dt>
+          <dd>Anime4000</dd>
+          <dt>Co-authors and testers</dt>
+          <dd>Ryukura, syahpian, Karen Zayn</dd>
+          <dt>Programmes</dt>
+          <dd><a href="programmes.html#nijika">NIJIKA</a> (NijikaWrt),
+              <a href="programmes.html#remixwrt">RemixWrt IIDX</a>,
+              <a href="programmes.html#peter-pon">Peter-PON</a></dd>
+        </dl>
+      </div>
+      <div class="card">
+        <p class="card__meta">Related</p>
+        <ul class="link-list">
+          <li><a class="link-arrow" href="news.html#falc-on-pppoe-half-bridge">Half-Bridge for FALC ON sticks</a></li>
+          <li><a class="link-arrow" href="programmes.html#firmware">Firmware catalogue</a></li>
+          <li><a class="link-arrow" href="deployments.html#hardware">Supported host hardware</a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- layout:prefooter -->
+<aside class="prefooter" aria-label="Responsible use">
+  <div class="container prefooter__inner">
+    <p class="prefooter__title">Responsible use</p>
+    <p>PON is a shared medium. One misconfigured ONU can disrupt every subscriber on the same
+       optical splitter. Read the notice before connecting custom equipment to a live network.</p>
+    <a class="link-arrow" href="responsible-use.html">Responsible Use notice</a>
+  </div>
+</aside>
+<!-- /layout:prefooter -->
+
+<!-- layout:footer -->
+<footer class="site-footer">
+  <div class="container site-footer__top">
+    <div class="site-footer__about">
+      <a class="brand" href="./">
+        <img class="brand__mark" src="assets/logo-mark.svg" alt="" width="36" height="36" loading="lazy">
+        <span class="brand__text">
+          <span class="brand__name">Open PON</span>
+          <span class="brand__sub">Foundation</span>
+        </span>
+      </a>
+      <p>A vendor-neutral, volunteer effort for open, interoperable and privacy-respecting passive
+         optical networking.</p>
+    </div>
+
+    <nav class="site-footer__nav" aria-label="Footer">
+      <div>
+        <h2 class="site-footer__heading">Foundation</h2>
+        <ul>
+          <li><a href="about.html">About</a></li>
+          <li><a href="about.html#principles">Principles</a></li>
+          <li><a href="community.html">Community</a></li>
+          <li><a href="news.html">News</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="site-footer__heading">Programmes</h2>
+        <ul>
+          <li><a href="programmes.html">Development programmes</a></li>
+          <li><a href="programmes.html#firmware">Firmware catalogue</a></li>
+          <li><a href="pppoe-half-bridge.html">PPPoE Half-Bridge</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="site-footer__heading">Deployments</h2>
+        <ul>
+          <li><a href="deployments.html#countries">Countries</a></li>
+          <li><a href="deployments.html#hardware">Host hardware</a></li>
+          <li><a href="deployments.html#suppliers">Regional suppliers</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="site-footer__heading">Resources</h2>
+        <ul>
+          <li><a href="responsible-use.html">Responsible Use</a></li>
+          <li><a class="is-external" href="https://hack-gpon.org/" rel="external">hack-gpon.org</a></li>
+          <li><a class="is-external" href="https://github.com/Anime4000/RTL960x" rel="external">RTL960x on GitHub</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <div class="site-footer__sponsor">
+      <h2 class="site-footer__heading">Sponsors and support</h2>
+      <a href="https://perfect.my" rel="external">
+        <img src="assets/perfect.png" alt="Perfect Network" width="851" height="315" loading="lazy" decoding="async">
+      </a>
+      <p>Sponsored by Perfect Network</p>
+    </div>
+  </div>
+
+  <div class="container site-footer__base">
+    <p>&copy; <span data-year>2026</span> Open PON Foundation &middot; openpon.org</p>
+    <p>Open networking requires responsibility.</p>
+  </div>
+</footer>
+<!-- /layout:footer -->
+
+<script src="js/main.js?v=2026.12.21.1"></script>
+</body>
+</html>

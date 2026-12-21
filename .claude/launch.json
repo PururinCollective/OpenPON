@@ -1,0 +1,17 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "openpon",
+      "runtimeExecutable": "python",
+      "runtimeArgs": ["-m", "http.server", "8000", "--bind", "127.0.0.1"],
+      "port": 8000
+    },
+    {
+      "name": "xpon-preview",
+      "runtimeExecutable": "python",
+      "runtimeArgs": ["-m", "http.server", "4003", "--bind", "127.0.0.1", "--directory", "C:/Users/ANIME4~1/AppData/Local/Temp/claude/5bc35da6d1774319/da75193e-eb06-41a2-8324-5b0c06e7a7f0/scratchpad/site"],
+      "port": 4003
+    }
+  ]
+}

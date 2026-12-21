@@ -1,0 +1,35 @@
+{
+  "updated": "December 2026",
+  "platforms": [
+    {
+      "equipment": "RemixONT Box",
+      "firmware": "RemixWrt IIDX",
+      "type": "MediaTek ONT development kit",
+      "available": true
+    },
+    {
+      "equipment": "D-Link DPN-FX3060V AIO",
+      "firmware": "NijikaWrt",
+      "type": "ISP-supplied equipment",
+      "available": true
+    },
+    {
+      "equipment": "Skyworth SK-G7220 AIO",
+      "firmware": "RemixWrt IIDX",
+      "type": "ISP-supplied equipment",
+      "available": false
+    },
+    {
+      "equipment": "FALC ON SFP family",
+      "firmware": "Peter-PON",
+      "type": "SFP stick",
+      "available": false
+    },
+    {
+      "equipment": "LUNA SFP and ONT family",
+      "firmware": null,
+      "type": "SFP stick and ONT",
+      "available": false
+    }
+  ]
+}

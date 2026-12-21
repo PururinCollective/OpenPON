@@ -1,25 +1,23 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-GB">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
-<!-- ============================ Search ============================ -->
-<title>Open PON Foundation | Open GPON &amp; XGS-PON Firmware</title>
-<meta name="description" content="Open firmware, OLT interoperability and user-owned equipment for GPON and XGS-PON. Lantiq Falcon, Realtek and MediaTek PON platforms. Vendor-neutral.">
+<title>Open PON Foundation | Open technology for passive optical networks</title>
+<meta name="description" content="Open PON Foundation supports vendor-neutral, open-source development, research and documentation for GPON and XGS-PON equipment, from SFP ONT sticks to ONT gateways.">
 <link rel="canonical" href="https://openpon.org/">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
-<!-- Release version. Bumped by tools/stamp-version.py; main.js reads it from here and
-     appends the same ?v= to every data/*.json request. -->
-<meta name="version" content="2026.11.23.2">
+<!-- Release version. tools/stamp-version.py bumps it here and copies it to every page;
+     main.js appends it as ?v= to every data/*.json and map request. -->
+<meta name="version" content="2026.12.21.1">
 <meta name="author" content="Open PON Foundation">
-<meta name="theme-color" content="#662D91">
-<meta name="color-scheme" content="light dark">
-
+<meta name="theme-color" content="#ffffff">
+<meta name="color-scheme" content="light">
 <!--
-  Search engine verification. Google Search Console and Bing Webmaster Tools each
-  hand you a token; paste it in and uncomment. Yahoo Search is served by Bing, and
-  DuckDuckGo draws on its own crawler plus Bing, so those two consoles cover all four.
+  Search engine verification. Paste the tokens from Google Search Console and Bing
+  Webmaster Tools and uncomment. Yahoo is served by Bing; DuckDuckGo uses its own crawler
+  plus Bing, so these two consoles cover all four engines.
   <meta name="google-site-verification" content="PASTE_GOOGLE_TOKEN">
   <meta name="msvalidate.01" content="PASTE_BING_TOKEN">
 -->
@@ -27,31 +25,26 @@
 <link rel="icon" href="assets/logo-mark.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/og-cover.png">
 
-<!-- ===================== Link previews (SNS) ====================== -->
-<!-- Open Graph drives Facebook, LinkedIn, Discord, Telegram, WhatsApp, Slack, Mastodon. -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Open PON Foundation">
-<meta property="og:locale" content="en">
+<meta property="og:locale" content="en_GB">
 <meta property="og:title" content="Open PON Foundation">
-<meta property="og:description" content="Open firmware, OLT interoperability and user-owned equipment for GPON and XGS-PON, on Lantiq Falcon, Realtek and MediaTek PON platforms.">
+<meta property="og:description" content="Vendor-neutral, open-source development, research and documentation for GPON and XGS-PON equipment.">
 <meta property="og:url" content="https://openpon.org/">
 <meta property="og:image" content="https://openpon.org/assets/og-cover.png">
-<meta property="og:image:secure_url" content="https://openpon.org/assets/og-cover.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1024">
 <meta property="og:image:height" content="512">
 <meta property="og:image:alt" content="Open PON Foundation logo with the tagline: Opening the future of network connectivity">
-
-<!-- X / Twitter reads these; most other apps fall back to Open Graph above. -->
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Open PON Foundation">
-<meta name="twitter:description" content="Open firmware, OLT interoperability and user-owned equipment for GPON and XGS-PON, on Lantiq Falcon, Realtek and MediaTek PON platforms.">
+<meta name="twitter:description" content="Vendor-neutral, open-source development, research and documentation for GPON and XGS-PON equipment.">
 <meta name="twitter:image" content="https://openpon.org/assets/og-cover.png">
 <meta name="twitter:image:alt" content="Open PON Foundation logo with the tagline: Opening the future of network connectivity">
 
-<link rel="stylesheet" href="css/style.css?v=2026.11.23.2">
+<link rel="stylesheet" href="css/style.css?v=2026.12.21.1">
+<script>document.documentElement.className += ' js';</script>
 
-<!-- ===================== Structured data ========================== -->
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -62,24 +55,19 @@
       "name": "Open PON Foundation",
       "alternateName": "OpenPON",
       "url": "https://openpon.org/",
-      "logo": {
-        "@type": "ImageObject",
-        "url": "https://openpon.org/assets/og-cover.png",
-        "width": 1024,
-        "height": 512
-      },
+      "logo": "https://openpon.org/assets/logo-mark.svg",
+      "image": "https://openpon.org/assets/og-cover.png",
       "description": "A vendor-neutral, volunteer effort for open, interoperable and privacy-respecting passive optical networking.",
-      "slogan": "Opening the future of network connectivity",
       "knowsAbout": [
+        "Passive optical network",
         "GPON",
         "XGS-PON",
-        "Passive optical network",
-        "Open firmware",
+        "Open-source firmware",
         "SFP ONT",
-        "Cross-vendor interoperability",
-        "Lantiq Falcon",
-        "Realtek RTL9601",
-        "OpenWrt"
+        "OLT interoperability",
+        "OMCI",
+        "OpenWrt",
+        "PPPoE"
       ]
     },
     {
@@ -87,9 +75,8 @@
       "@id": "https://openpon.org/#website",
       "url": "https://openpon.org/",
       "name": "Open PON Foundation",
-      "description": "Open firmware, cross-vendor compatibility and user-owned equipment for GPON and XGS-PON.",
       "publisher": { "@id": "https://openpon.org/#organization" },
-      "inLanguage": "en"
+      "inLanguage": "en-GB"
     }
   ]
 }
@@ -97,716 +84,278 @@
 </head>
 <body>
 
-<a class="skip-link" href="#main">Skip to content</a>
+<!-- layout:header -->
+<a class="skip-link" href="#main">Skip to main content</a>
 
-<header class="site-header" id="top">
-  <div class="container header-inner">
-    <a class="brand" href="#top" aria-label="Open PON Foundation home">
-      <img class="brand-mark" src="assets/logo-mark.svg" alt="" width="34" height="34">
-      <span class="brand-text">
-        <span class="brand-name"><strong>OPEN</strong> <em>PON</em></span>
-        <span class="brand-sub">Foundation</span>
+<header class="site-header">
+  <div class="container site-header__inner">
+    <a class="brand" href="./">
+      <img class="brand__mark" src="assets/logo-mark.svg" alt="" width="36" height="36">
+      <span class="brand__text">
+        <span class="brand__name">Open PON</span>
+        <span class="brand__sub">Foundation</span>
       </span>
     </a>
 
-    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="primaryNav" aria-label="Toggle navigation">
-      <span></span><span></span><span></span>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+      <svg class="nav-toggle__open" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M3 5.5h14M3 10h14M3 14.5h14"/></svg>
+      <svg class="nav-toggle__close" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M5 5l10 10M15 5L5 15"/></svg>
+      <span>Menu</span>
     </button>
 
-    <nav class="primary-nav" id="primaryNav" aria-label="Primary">
-      <a href="#mission">Mission</a>
-      <a href="#news">News</a>
-      <a href="#platforms">Platforms</a>
-      <a href="#firmware">Firmware</a>
-      <a href="#devices">Devices</a>
-      <a href="#coverage">Coverage</a>
-      <a href="#people">People</a>
-      <a href="#supporters">Supporters</a>
-      <a href="#suppliers">Suppliers</a>
-      <a class="nav-cta" href="#safety">Safety Notice</a>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <ul class="site-nav__list">
+        <li><a href="about.html">About</a></li>
+        <li><a href="programmes.html">Programmes</a></li>
+        <li><a href="pppoe-half-bridge.html">PPPoE Half-Bridge</a></li>
+        <li><a href="deployments.html">Deployments</a></li>
+        <li><a href="community.html">Community</a></li>
+        <li><a href="news.html">News</a></li>
+        <li class="site-nav__notice"><a href="responsible-use.html">Responsible Use</a></li>
+      </ul>
     </nav>
   </div>
 </header>
+<!-- /layout:header -->
 
 <main id="main">
 
-  <!-- ================= HERO ================= -->
-  <section class="hero">
-    <!-- Abstract network mesh: nodes wired into triangles, with light streaks
-         running the links. Decorative, so it is hidden from AT. -->
-    <div class="hero-mesh" aria-hidden="true">
-      <svg viewBox="0 0 1440 640" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
-        <defs>
-          <path id="mesh-link-1" pathLength="1000" d="M-90 33 L 113 7 L -15 -43 L -59 192 L -56 421 L 67 428 L 160 297 L 327 187 L 298 395"/>
-          <path id="mesh-link-2" pathLength="1000" d="M-76 704 L 96 627 L 67 428 L 160 297 L 327 187 L 298 395 L 449 390 L 650 500"/>
-          <path id="mesh-link-3" pathLength="1000" d="M-59 192 L -15 -43 L 113 7 L 290 -66 L 533 -57 L 1188 223 L 1277 3"/>
-          <path id="mesh-link-4" pathLength="1000" d="M-56 421 L 186 442 L 298 395 L 449 390 L 650 500 L 750 350 L 868 276 L 924 436 L 872 661 L 1070 711"/>
-          <path id="mesh-link-5" pathLength="1000" d="M-15 -43 L 113 7 L 290 -66 L 533 -57 L 732 -7 L 1030 356 L 1277 3 L 1188 223 L 1272 292 L 1490 302"/>
-          <path id="mesh-link-6" pathLength="1000" d="M67 428 L 186 442 L 298 395 L 437 637 L 449 390 L 650 500 L 750 350 L 846 522 L 924 436 L 872 661"/>
-          <path id="mesh-link-7" pathLength="1000" d="M96 627 L 186 442 L 160 297 L 298 395 L 449 390 L 650 500 L 750 350 L 868 276 L 924 436 L 1030 356"/>
-          <path id="mesh-link-8" pathLength="1000" d="M113 7 L 290 -66 L 533 -57 L 1188 223 L 1272 292 L 1490 302 L 1483 457 L 1571 607 L 1383 561"/>
-          <path id="mesh-link-9" pathLength="1000" d="M160 297 L 298 395 L 449 390 L 650 500 L 750 350 L 868 276 L 891 166 L 1039 186 L 1188 223 L 1277 3"/>
-
-          <!-- Hold the mesh back behind the copy column, full strength to the right. -->
-          <linearGradient id="mesh-fade" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0" stop-color="#fff" stop-opacity=".40"/>
-            <stop offset=".45" stop-color="#fff" stop-opacity=".64"/>
-            <stop offset=".78" stop-color="#fff" stop-opacity="1"/>
-            <stop offset="1" stop-color="#fff" stop-opacity="1"/>
-          </linearGradient>
-          <mask id="mesh-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="1440" height="640">
-            <rect width="1440" height="640" fill="url(#mesh-fade)"/>
-          </mask>
-        </defs>
-
-        <g mask="url(#mesh-mask)">
-        <g class="mesh-edge mesh-far">
-          <line x1="846" y1="522" x2="750" y2="350"/>
-          <line x1="846" y1="522" x2="924" y2="436"/>
-          <line x1="1255" y1="667" x2="1218" y2="520"/>
-          <line x1="1255" y1="667" x2="1383" y2="561"/>
-          <line x1="1255" y1="667" x2="1070" y2="711"/>
-          <line x1="186" y1="442" x2="96" y2="627"/>
-          <line x1="186" y1="442" x2="160" y2="297"/>
-          <line x1="113" y1="7" x2="-15" y2="-43"/>
-          <line x1="731" y1="106" x2="888" y2="30"/>
-          <line x1="731" y1="106" x2="1218" y2="520"/>
-          <line x1="731" y1="106" x2="626" y2="7"/>
-          <line x1="731" y1="106" x2="658" y2="188"/>
-          <line x1="1169" y1="40" x2="1277" y2="3"/>
-          <line x1="1469" y1="176" x2="1490" y2="302"/>
-          <line x1="1469" y1="176" x2="1272" y2="292"/>
-          <line x1="750" y1="350" x2="658" y2="188"/>
-          <line x1="1277" y1="3" x2="1070" y2="711"/>
-          <line x1="1490" y1="302" x2="1483" y2="457"/>
-          <line x1="1490" y1="302" x2="1272" y2="292"/>
-          <line x1="888" y1="30" x2="891" y2="166"/>
-          <line x1="1218" y1="520" x2="1070" y2="711"/>
-          <line x1="1483" y1="457" x2="1383" y2="561"/>
-          <line x1="891" y1="166" x2="1039" y2="186"/>
-          <line x1="626" y1="7" x2="533" y2="-57"/>
-          <line x1="626" y1="7" x2="658" y2="188"/>
-          <line x1="160" y1="297" x2="327" y2="187"/>
-        </g>
-        <g class="mesh-edge mesh-near">
-          <line x1="846" y1="522" x2="872" y2="661"/>
-          <line x1="846" y1="522" x2="650" y2="500"/>
-          <line x1="186" y1="442" x2="67" y2="428"/>
-          <line x1="186" y1="442" x2="-56" y2="421"/>
-          <line x1="186" y1="442" x2="298" y2="395"/>
-          <line x1="113" y1="7" x2="-90" y2="33"/>
-          <line x1="113" y1="7" x2="290" y2="-66"/>
-          <line x1="-76" y1="704" x2="96" y2="627"/>
-          <line x1="872" y1="661" x2="924" y2="436"/>
-          <line x1="872" y1="661" x2="1070" y2="711"/>
-          <line x1="1258" y1="106" x2="1169" y2="40"/>
-          <line x1="1258" y1="106" x2="1188" y2="223"/>
-          <line x1="1258" y1="106" x2="1469" y2="176"/>
-          <line x1="1258" y1="106" x2="1277" y2="3"/>
-          <line x1="1258" y1="106" x2="1272" y2="292"/>
-          <line x1="-59" y1="192" x2="-56" y2="421"/>
-          <line x1="-59" y1="192" x2="-15" y2="-43"/>
-          <line x1="-59" y1="192" x2="-90" y2="33"/>
-          <line x1="1303" y1="455" x2="1218" y2="520"/>
-          <line x1="1303" y1="455" x2="1383" y2="561"/>
-          <line x1="1303" y1="455" x2="1123" y2="448"/>
-          <line x1="1303" y1="455" x2="1272" y2="292"/>
-          <line x1="731" y1="106" x2="732" y2="-7"/>
-          <line x1="1169" y1="40" x2="1188" y2="223"/>
-          <line x1="1188" y1="223" x2="1277" y2="3"/>
-          <line x1="1188" y1="223" x2="533" y2="-57"/>
-          <line x1="1188" y1="223" x2="1272" y2="292"/>
-          <line x1="1188" y1="223" x2="1039" y2="186"/>
-          <line x1="1030" y1="356" x2="1277" y2="3"/>
-          <line x1="1030" y1="356" x2="732" y2="-7"/>
-          <line x1="1030" y1="356" x2="924" y2="436"/>
-          <line x1="1030" y1="356" x2="1123" y2="448"/>
-          <line x1="1030" y1="356" x2="1039" y2="186"/>
-          <line x1="67" y1="428" x2="96" y2="627"/>
-          <line x1="67" y1="428" x2="160" y2="297"/>
-          <line x1="67" y1="428" x2="-56" y2="421"/>
-          <line x1="449" y1="390" x2="650" y2="500"/>
-          <line x1="449" y1="390" x2="437" y2="637"/>
-          <line x1="449" y1="390" x2="298" y2="395"/>
-          <line x1="449" y1="390" x2="532" y2="172"/>
-          <line x1="650" y1="500" x2="750" y2="350"/>
-          <line x1="650" y1="500" x2="437" y2="637"/>
-          <line x1="750" y1="350" x2="868" y2="276"/>
-          <line x1="888" y1="30" x2="732" y2="-7"/>
-          <line x1="1571" y1="607" x2="1483" y2="457"/>
-          <line x1="1571" y1="607" x2="1383" y2="561"/>
-          <line x1="1218" y1="520" x2="1123" y2="448"/>
-          <line x1="732" y1="-7" x2="626" y2="7"/>
-          <line x1="732" y1="-7" x2="533" y2="-57"/>
-          <line x1="891" y1="166" x2="868" y2="276"/>
-          <line x1="626" y1="7" x2="532" y2="172"/>
-          <line x1="924" y1="436" x2="868" y2="276"/>
-          <line x1="160" y1="297" x2="298" y2="395"/>
-          <line x1="437" y1="637" x2="298" y2="395"/>
-          <line x1="533" y1="-57" x2="532" y2="172"/>
-          <line x1="533" y1="-57" x2="290" y2="-66"/>
-          <line x1="658" y1="188" x2="532" y2="172"/>
-          <line x1="298" y1="395" x2="327" y2="187"/>
-          <line x1="327" y1="187" x2="532" y2="172"/>
-          <line x1="327" y1="187" x2="290" y2="-66"/>
-          <line x1="-15" y1="-43" x2="-90" y2="33"/>
-        </g>
-
-        <g class="mesh-node mesh-node-far">
-          <circle class="node-halo" cx="846" cy="522" r="6.2"/>
-          <circle class="node-core" cx="846" cy="522" r="2.0"/>
-          <circle class="node-halo" cx="1255" cy="667" r="6.6"/>
-          <circle class="node-core" cx="1255" cy="667" r="2.1"/>
-          <circle class="node-halo" cx="186" cy="442" r="5.5"/>
-          <circle class="node-core" cx="186" cy="442" r="1.8"/>
-          <circle class="node-halo" cx="113" cy="7" r="5.6"/>
-          <circle class="node-core" cx="113" cy="7" r="1.8"/>
-          <circle class="node-halo" cx="731" cy="106" r="5.4"/>
-          <circle class="node-core" cx="731" cy="106" r="1.7"/>
-          <circle class="node-halo" cx="1169" cy="40" r="6.0"/>
-          <circle class="node-core" cx="1169" cy="40" r="1.9"/>
-          <circle class="node-halo" cx="1469" cy="176" r="6.5"/>
-          <circle class="node-core" cx="1469" cy="176" r="2.1"/>
-          <circle class="node-halo" cx="96" cy="627" r="5.4"/>
-          <circle class="node-core" cx="96" cy="627" r="1.7"/>
-          <circle class="node-halo" cx="750" cy="350" r="6.5"/>
-          <circle class="node-core" cx="750" cy="350" r="2.1"/>
-          <circle class="node-halo" cx="1277" cy="3" r="6.6"/>
-          <circle class="node-core" cx="1277" cy="3" r="2.1"/>
-          <circle class="node-halo" cx="1490" cy="302" r="6.4"/>
-          <circle class="node-core" cx="1490" cy="302" r="2.1"/>
-          <circle class="node-halo" cx="888" cy="30" r="6.6"/>
-          <circle class="node-core" cx="888" cy="30" r="2.1"/>
-          <circle class="node-halo" cx="1218" cy="520" r="6.1"/>
-          <circle class="node-core" cx="1218" cy="520" r="2.0"/>
-          <circle class="node-halo" cx="1483" cy="457" r="5.8"/>
-          <circle class="node-core" cx="1483" cy="457" r="1.9"/>
-          <circle class="node-halo" cx="891" cy="166" r="6.2"/>
-          <circle class="node-core" cx="891" cy="166" r="2.0"/>
-          <circle class="node-halo" cx="626" cy="7" r="5.8"/>
-          <circle class="node-core" cx="626" cy="7" r="1.9"/>
-          <circle class="node-halo" cx="1383" cy="561" r="5.8"/>
-          <circle class="node-core" cx="1383" cy="561" r="1.9"/>
-          <circle class="node-halo" cx="924" cy="436" r="6.1"/>
-          <circle class="node-core" cx="924" cy="436" r="2.0"/>
-          <circle class="node-halo" cx="160" cy="297" r="5.4"/>
-          <circle class="node-core" cx="160" cy="297" r="1.7"/>
-          <circle class="node-halo" cx="533" cy="-57" r="5.6"/>
-          <circle class="node-core" cx="533" cy="-57" r="1.8"/>
-          <circle class="node-halo" cx="1272" cy="292" r="6.7"/>
-          <circle class="node-core" cx="1272" cy="292" r="2.2"/>
-          <circle class="node-halo" cx="658" cy="188" r="6.7"/>
-          <circle class="node-core" cx="658" cy="188" r="2.2"/>
-          <circle class="node-halo" cx="1039" cy="186" r="6.5"/>
-          <circle class="node-core" cx="1039" cy="186" r="2.1"/>
-          <circle class="node-halo" cx="327" cy="187" r="6.4"/>
-          <circle class="node-core" cx="327" cy="187" r="2.1"/>
-          <circle class="node-halo" cx="-15" cy="-43" r="6.8"/>
-          <circle class="node-core" cx="-15" cy="-43" r="2.2"/>
-          <circle class="node-halo" cx="1070" cy="711" r="6.0"/>
-          <circle class="node-core" cx="1070" cy="711" r="1.9"/>
-        </g>
-        <g class="mesh-node mesh-node-near">
-          <circle class="node-halo" cx="-76" cy="704" r="10.5"/>
-          <circle class="node-core" cx="-76" cy="704" r="3.4"/>
-          <circle class="node-halo" cx="872" cy="661" r="12.0"/>
-          <circle class="node-core" cx="872" cy="661" r="3.9"/>
-          <circle class="node-halo" cx="1258" cy="106" r="11.3"/>
-          <circle class="node-core" cx="1258" cy="106" r="3.6"/>
-          <circle class="node-halo" cx="-59" cy="192" r="12.2"/>
-          <circle class="node-core" cx="-59" cy="192" r="3.9"/>
-          <circle class="node-halo" cx="1303" cy="455" r="11.1"/>
-          <circle class="node-core" cx="1303" cy="455" r="3.6"/>
-          <circle class="node-halo" cx="1188" cy="223" r="10.3"/>
-          <circle class="node-core" cx="1188" cy="223" r="3.3"/>
-          <circle class="node-halo" cx="1030" cy="356" r="11.3"/>
-          <circle class="node-core" cx="1030" cy="356" r="3.7"/>
-          <circle class="node-halo" cx="67" cy="428" r="13.4"/>
-          <circle class="node-core" cx="67" cy="428" r="4.3"/>
-          <circle class="node-halo" cx="449" cy="390" r="13.6"/>
-          <circle class="node-core" cx="449" cy="390" r="4.4"/>
-          <circle class="node-halo" cx="650" cy="500" r="13.5"/>
-          <circle class="node-core" cx="650" cy="500" r="4.4"/>
-          <circle class="node-halo" cx="1571" cy="607" r="10.4"/>
-          <circle class="node-core" cx="1571" cy="607" r="3.4"/>
-          <circle class="node-halo" cx="732" cy="-7" r="13.6"/>
-          <circle class="node-core" cx="732" cy="-7" r="4.4"/>
-          <circle class="node-halo" cx="1123" cy="448" r="11.9"/>
-          <circle class="node-core" cx="1123" cy="448" r="3.8"/>
-          <circle class="node-halo" cx="437" cy="637" r="10.7"/>
-          <circle class="node-core" cx="437" cy="637" r="3.4"/>
-          <circle class="node-halo" cx="-56" cy="421" r="13.4"/>
-          <circle class="node-core" cx="-56" cy="421" r="4.3"/>
-          <circle class="node-halo" cx="298" cy="395" r="10.5"/>
-          <circle class="node-core" cx="298" cy="395" r="3.4"/>
-          <circle class="node-halo" cx="532" cy="172" r="13.1"/>
-          <circle class="node-core" cx="532" cy="172" r="4.2"/>
-          <circle class="node-halo" cx="-90" cy="33" r="13.1"/>
-          <circle class="node-core" cx="-90" cy="33" r="4.2"/>
-          <circle class="node-halo" cx="290" cy="-66" r="12.9"/>
-          <circle class="node-core" cx="290" cy="-66" r="4.2"/>
-          <circle class="node-halo" cx="868" cy="276" r="10.3"/>
-          <circle class="node-core" cx="868" cy="276" r="3.3"/>
-        </g>
-
-        <g class="mesh-streak mesh-streak-tail">
-          <use href="#mesh-link-1" style="--dur: 3.4s; --delay: -0.5s"/>
-          <use href="#mesh-link-2" style="--dur: 4.6s; --delay: -2.4s"/>
-          <use href="#mesh-link-3" style="--dur: 2.9s; --delay: -1.1s"/>
-          <use href="#mesh-link-4" style="--dur: 5.2s; --delay: -3.6s"/>
-          <use href="#mesh-link-5" style="--dur: 3.8s; --delay: -0.2s"/>
-          <use href="#mesh-link-6" style="--dur: 4.2s; --delay: -2.9s"/>
-          <use href="#mesh-link-7" style="--dur: 3.1s; --delay: -1.8s"/>
-          <use href="#mesh-link-8" style="--dur: 5.6s; --delay: -4.3s"/>
-          <use href="#mesh-link-9" style="--dur: 4.0s; --delay: -3.1s"/>
-        </g>
-        <g class="mesh-streak mesh-streak-core">
-          <use href="#mesh-link-1" style="--dur: 3.4s; --delay: -0.5s"/>
-          <use href="#mesh-link-2" style="--dur: 4.6s; --delay: -2.4s"/>
-          <use href="#mesh-link-3" style="--dur: 2.9s; --delay: -1.1s"/>
-          <use href="#mesh-link-4" style="--dur: 5.2s; --delay: -3.6s"/>
-          <use href="#mesh-link-5" style="--dur: 3.8s; --delay: -0.2s"/>
-          <use href="#mesh-link-6" style="--dur: 4.2s; --delay: -2.9s"/>
-          <use href="#mesh-link-7" style="--dur: 3.1s; --delay: -1.8s"/>
-          <use href="#mesh-link-8" style="--dur: 5.6s; --delay: -4.3s"/>
-          <use href="#mesh-link-9" style="--dur: 4.0s; --delay: -3.1s"/>
-        </g>
-        </g>
-      </svg>
-    </div>
-
-    <div class="container hero-inner">
-      <div class="hero-copy">
-        <p class="eyebrow">Open PON Foundation</p>
-        <h1>Opening the future of<br><span class="grad-text">network connectivity</span></h1>
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="container hero__inner">
+      <div>
+        <p class="kicker">Open PON Foundation</p>
+        <h1 id="hero-title">Open, vendor-neutral technology for passive optical networks</h1>
         <p class="lede">
-          Open PON Foundation coordinates open firmware for GPON and XGS-PON SFP sticks and ONT
-          gateways. It tracks OLT interoperability, supported host hardware, operator coverage
-          and regional suppliers. Active development covers three platforms: Lantiq Falcon,
-          Realtek and MediaTek.
+          Open PON Foundation supports the development, documentation and long-term
+          preservation of open-source software for GPON and XGS-PON equipment. Its work covers
+          SFP ONT sticks, ONT gateways and the host hardware they connect to, independent of any
+          single chipset vendor, manufacturer or software ecosystem.
         </p>
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="#platforms">Platforms</a>
-          <a class="btn btn-ghost" href="#firmware">Firmware</a>
+        <div class="hero__actions">
+          <a class="button button--primary" href="about.html">About the Foundation</a>
+          <a class="button button--secondary" href="programmes.html">Development programmes</a>
         </div>
-        <ul class="hero-pills">
-          <li>Openness</li>
-          <li>Cross-vendor compatibility</li>
-          <li>Ease of access</li>
-          <li>User-owned equipment</li>
-          <li>Privacy</li>
-        </ul>
       </div>
-      <div class="hero-art" aria-hidden="true">
-        <img src="assets/openpon-banner.png" alt="">
-      </div>
-    </div>
 
-    <div class="container">
-      <div class="stat-strip" id="statStrip">
-        <div class="stat"><span class="stat-num" data-stat="countries">&ndash;</span><span class="stat-label">Countries with reported deployments</span></div>
-        <div class="stat"><span class="stat-num" data-stat="firmware">&ndash;</span><span class="stat-label">Open vendor firmware projects</span></div>
-        <div class="stat"><span class="stat-num" data-stat="people">&ndash;</span><span class="stat-label">Credited contributors</span></div>
-        <div class="stat"><span class="stat-num" data-stat="devices">&ndash;</span><span class="stat-label">Supported host vendors</span></div>
-      </div>
+      <aside class="figures" aria-labelledby="figures-title">
+        <h2 class="figures__title" id="figures-title">At a glance</h2>
+        <dl>
+          <div class="figures__row"><dt>Countries with reported deployments</dt><dd data-stat="countries">19</dd></div>
+          <div class="figures__row"><dt>Open firmware projects in the catalogue</dt><dd data-stat="firmware">7</dd></div>
+          <div class="figures__row"><dt>Contributors credited by name</dt><dd data-stat="people">17</dd></div>
+          <div class="figures__row"><dt>Supported host hardware vendors</dt><dd data-stat="devices">5</dd></div>
+        </dl>
+      </aside>
     </div>
   </section>
 
-  <!-- ================= MISSION ================= -->
-  <section class="section section-alt" id="mission">
+  <section class="section" aria-labelledby="areas-title">
     <div class="container">
       <header class="section-head">
-        <p class="section-eyebrow">Mission</p>
-        <h2>Scope and principles</h2>
-        <p class="section-lede">
-          Open PON Foundation is a vendor-neutral volunteer project. Its scope follows three
-          established organisations.
+        <p class="kicker">Mission</p>
+        <h2 id="areas-title">Areas of work</h2>
+        <p class="lede">
+          The Foundation organises its activity in six areas. Together they serve one aim: PON
+          equipment that its owners can inspect and maintain, and that interoperates across
+          vendors.
         </p>
       </header>
 
-      <div class="aligned-grid">
-        <article class="aligned-card">
-          <h3>Electronic Frontier Foundation</h3>
-          <p class="aligned-tag">User rights &amp; privacy</p>
-          <p>Owners can inspect, repair and control the hardware they purchased. Traffic on the
-             subscriber connection stays private.</p>
-        </article>
-        <article class="aligned-card">
-          <h3>Open Networking Foundation</h3>
-          <p class="aligned-tag">Open, disaggregated networks</p>
-          <p>Open PON standards and interoperable, software-defined access instead of a network
-             defined end to end by one vendor.</p>
-        </article>
-        <article class="aligned-card">
-          <h3>Linux Foundation</h3>
-          <p class="aligned-tag">Open collaboration</p>
-          <p>Neutral governance, shared engineering and open source development for long-lived
-             infrastructure.</p>
-        </article>
-      </div>
-
-      <div class="pillars">
-		<!-- can't claim truely open since there is proprietary blob
-        <article class="pillar">
-          <div class="pillar-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24"><path d="M12 2.5 4 6.5v6c0 4.6 3.4 7.9 8 9 4.6-1.1 8-4.4 8-9v-6z"/><path d="M8.75 12.2l2.2 2.2 4.3-4.4"/></svg>
-          </div>
-          <h3>Openness</h3>
-          <p>Firmware and protocol knowledge developed in the open, so behaviour can be audited rather
-             than taken on trust &mdash; and where vendor code stays closed, we say so instead of
-             papering over it.</p>
-        </article>
-		-->
-        <article class="pillar">
-          <div class="pillar-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24"><rect x="3" y="7" width="7.5" height="10" rx="1.5"/><rect x="13.5" y="7" width="7.5" height="10" rx="1.5"/><path d="M10.5 12h3"/></svg>
-          </div>
-          <h3>Cross-vendor compatibility</h3>
-          <p>Each listed firmware project targets OLTs from multiple vendors. OMCI, VLAN and
-             vendor-specific managed entity handling is part of each project.</p>
-        </article>
-        <article class="pillar">
-          <div class="pillar-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24"><path d="M12 3.5v11"/><path d="M7.5 10l4.5 4.5 4.5-4.5"/><path d="M4 20h16"/></svg>
-          </div>
-          <h3>Ease of access</h3>
-          <p>Guides, tooling and supplier lists are public. Flashing and configuration use standard
-             hardware such as a CH341A programmer.</p>
-        </article>
-        <article class="pillar">
-          <div class="pillar-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24"><path d="M3.5 10.5 12 4l8.5 6.5V19a1.5 1.5 0 0 1-1.5 1.5H5A1.5 1.5 0 0 1 3.5 19z"/><path d="M9.5 20.5v-6h5v6"/></svg>
-          </div>
-          <h3>User-owned equipment</h3>
-          <p>The ONT is subscriber equipment. The subscriber selects, configures and replaces the
-             ONT and the router.</p>
-        </article>
-        <article class="pillar">
-          <div class="pillar-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24"><rect x="4.5" y="10.5" width="15" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg>
-          </div>
-          <h3>Privacy</h3>
-          <p>Listed firmware has no vendor cloud and no telemetry. Where an operator requires
-             TR-069, the firmware emulates the endpoint and does not report subscriber data.</p>
-        </article>
-        <article class="pillar pillar-note">
-          <h3>Responsibility</h3>
-          <p>PON is a <strong>shared</strong> medium. One misbehaving ONU affects every subscriber
-             on the same splitter. Open PON Foundation does not support unplanned DIY deployment.</p>
-          <a class="inline-link" href="#safety">Safety notice &rarr;</a>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- ================= NEWS ================= -->
-  <section class="section" id="news">
-    <div class="container">
-      <header class="section-head">
-        <p class="section-eyebrow">News</p>
-        <h2>Development updates</h2>
-        <p class="section-lede">
-          Status of ongoing work. Each item carries the state at the time of posting.
-        </p>
-      </header>
-      <div class="news-list" id="newsList" data-loading>
-        <p class="loading">Loading news&hellip;</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- ================= PLATFORMS ================= -->
-  <section class="section section-alt" id="platforms">
-    <div class="container">
-      <header class="section-head">
-        <p class="section-eyebrow">Platforms</p>
-        <h2>Three major Open PON development tracks</h2>
-        <p class="section-lede">
-          Development is grouped by PON SoC vendor. Each track has its own firmware, target
-          hardware and contributors.
-        </p>
-      </header>
-      <div class="platform-grid" id="platformGrid" data-loading>
-        <p class="loading">Loading platforms&hellip;</p>
-      </div>
-      <p class="section-foot">
-        XGS-PON firmware (8311, CA8271x) is listed under <a href="#firmware">Open Vendor Firmware</a>.
-      </p>
-    </div>
-  </section>
-
-  <!-- ================= FIRMWARE ================= -->
-  <section class="section" id="firmware">
-    <div class="container">
-      <header class="section-head">
-        <p class="section-eyebrow">Open Vendor Firmware</p>
-        <h2>Independent firmware for GPON and XGS-PON</h2>
-        <p class="section-lede">
-          Community firmware for PON SFP sticks and ONT gateways. Each project is maintained by
-          the developers who reverse engineered its platform.
-        </p>
-      </header>
-      <div class="firmware-grid" id="firmwareGrid" data-loading>
-        <p class="loading">Loading firmware projects&hellip;</p>
-      </div>
-	  <!-- same reasons
-      <p class="section-note">
-        <strong>What &ldquo;open&rdquo; means here.</strong> Not every layer is ours to open. Some
-        sticks still carry vendor code that has never been published &mdash; Huawei, Nokia, Calix
-		among them &mdash; and no amount of community work changes that. What these
-        projects do guarantee is everything built around it: developed in the open, auditable in
-        behaviour, tested against real operators for compatibility, and written so that nothing
-        personal is reported back. Where a network mandates TR-069, the firmware emulates it rather
-        than phoning home &mdash; the ISP gets a management endpoint, your data stays on your side of
-        the fibre.
-      </p>
-	  -->
-    </div>
-  </section>
-
-  <!-- ================= ACHIEVEMENTS ================= -->
-  <section class="section section-alt" id="achievements">
-    <div class="container">
-      <header class="section-head">
-        <p class="section-eyebrow">Achievements</p>
-        <h2>Field results</h2>
-        <p class="section-lede">
-          Deployments where a PON stick replaced the operator ONT, as reported by users and
-          contributors.
-        </p>
-      </header>
-      <div id="achievementsBody" data-loading>
-        <p class="loading">Loading achievements&hellip;</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- ================= DEVICES ================= -->
-  <section class="section" id="devices">
-    <div class="container">
-      <header class="section-head">
-        <p class="section-eyebrow">Supported Devices</p>
-        <h2>Supported host hardware</h2>
-        <p class="section-lede">
-          Compatibility data comes from field deployments. Validate the exact model and firmware
-          revision before deployment. An OpenWrt host with an open-firmware stick runs open source
-          software from the fibre to the LAN.
-        </p>
-      </header>
-      <div class="device-grid" id="deviceGrid" data-loading>
-        <p class="loading">Loading devices&hellip;</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- ================= COVERAGE ================= -->
-  <section class="section section-alt" id="coverage">
-    <div class="container">
-      <header class="section-head">
-        <p class="section-eyebrow">Coverage</p>
-        <h2>Countries with reported deployments</h2>
-        <p class="section-lede">
-          Deployments reported by contributors. Operators are listed only where a contributor has
-          verified them.
-        </p>
-      </header>
-      <div class="coverage-regions" id="coverageRegions" data-loading>
-        <p class="loading">Loading coverage&hellip;</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- ================= PEOPLE ================= -->
-  <section class="section" id="people">
-    <div class="container">
-      <header class="section-head">
-        <p class="section-eyebrow">Key People</p>
-        <h2>The people behind the foundation</h2>
-        <p class="section-lede">
-          Developers, testers and reverse engineers credited by name. Leads maintain a firmware
-          project or a platform.
-        </p>
-      </header>
-      <div class="people-grid" id="peopleGrid" data-loading>
-        <p class="loading">Loading contributors&hellip;</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- ================= SUPPORTERS ================= -->
-  <section class="section section-alt" id="supporters">
-    <div class="container">
-      <header class="section-head">
-        <p class="section-eyebrow">Supporters</p>
-        <h2>Supporting companies</h2>
-        <p class="section-lede">
-          Operators, integrators and technology companies that support open PON equipment in
-          production networks.
-        </p>
-      </header>
-      <div class="company-grid" id="companyGrid" data-loading>
-        <p class="loading">Loading supporters&hellip;</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- ================= SUPPLIERS ================= -->
-  <section class="section" id="suppliers">
-    <div class="container">
-      <header class="section-head">
-        <p class="section-eyebrow">Regional Suppliers</p>
-        <h2>Hardware supply and deployment</h2>
-        <p class="section-lede">
-          Regional suppliers and resellers with local operator experience. Where an integrator is
-          available, use the integrator instead of self-deployment.
-        </p>
-      </header>
-      <ul class="supplier-legend">
+      <ol class="areas">
         <li>
-          <span class="supplier-tier tier-msp">Managed IT &middot; MSP</span>
-          <span>Handles the full deployment: fibre, ONT, routing and access points. All equipment
-          is procured in the customer's name.</span>
+          <h3>Open PON technology development</h3>
+          <p>Firmware and system software for GPON and XGS-PON SFP sticks and ONT gateways,
+             developed in public repositories.</p>
         </li>
         <li>
-          <span class="supplier-tier tier-trade">Trade supply</span>
-          <span>Business that sells hardware. Deployment is done by the buyer or the buyer's
-          integrator.</span>
+          <h3>Vendor-neutral interoperability</h3>
+          <p>Behaviour against OLTs from multiple vendors, including OMCI, VLAN handling and
+             vendor-specific managed entities, tested and documented per operator.</p>
         </li>
         <li>
-          <span class="supplier-tier tier-community">Community supply</span>
-          <span>Individual who supplies sticks and firmware help on a voluntary basis. No support
-          contract applies.</span>
+          <h3>Open-source networking software</h3>
+          <p>OpenWrt-based distributions and open base systems for PON hardware, with open
+             switch, GPON and OMCI drivers where the silicon allows.</p>
         </li>
-      </ul>
+        <li>
+          <h3>Technical research and documentation</h3>
+          <p>Reverse engineering of PON system-on-chip devices and packet engines, published as
+             documentation and source code that others can review and reproduce.</p>
+        </li>
+        <li>
+          <h3>Preservation of PON knowledge</h3>
+          <p>Public records of hardware, firmware behaviour and operator interoperability, kept
+             available after vendor support for the equipment ends.</p>
+        </li>
+        <li>
+          <h3>Collaboration</h3>
+          <p>Coordination between independent developers, researchers, manufacturers and network
+             operators on shared problems in PON access.</p>
+        </li>
+      </ol>
 
-      <div class="supplier-regions" id="supplierRegions" data-loading>
-        <p class="loading">Loading suppliers&hellip;</p>
-      </div>
+      <p class="section-foot"><a class="link-arrow" href="about.html">Mission, scope and principles</a></p>
     </div>
   </section>
 
-  <!-- ================= SAFETY ================= -->
-  <section class="section safety" id="safety">
+  <section class="section section--subtle" aria-labelledby="programmes-title">
     <div class="container">
-      <div class="safety-card">
-        <header class="safety-head">
-          <p class="safety-eyebrow">Safety Notice</p>
-          <h2>Custom GPON SFP ONTs must be handled with extreme caution</h2>
-          <p>
-            Custom <strong>GPON SFP ONTs</strong> operate outside standard ISP-controlled environments.
-            Improper configuration or non-compliant behaviour can destabilise the optical network. A
-            single faulty ONU may trigger a <strong>PON-wide disruption</strong>, impacting multiple
-            subscribers on the same fibre split. Network operators actively monitor such anomalies and
-            may enforce <strong>service suspension, account bans, or financial penalties</strong>.
+      <header class="section-head section-head--split">
+        <div>
+          <p class="kicker">Programmes</p>
+          <h2 id="programmes-title">Development programmes</h2>
+          <p class="lede">
+            Development is organised in programmes. Each is built around one silicon platform
+            family and is maintained by the developers who reverse engineered it.
           </p>
-        </header>
-
-        <h3 class="safety-sub">Operational risks</h3>
-        <div class="risk-grid">
-          <article class="risk">
-            <h4>PON blackout events</h4>
-            <p>Misbehaving ONTs can disrupt upstream synchronisation, affecting all users on the same
-               GPON segment.</p>
-          </article>
-          <article class="risk">
-            <h4>ISP enforcement actions</h4>
-            <p>Unauthorised devices or configurations may result in immediate disconnection,
-               blacklisting, or penalties.</p>
-          </article>
-          <article class="risk">
-            <h4>Unpredictable stability</h4>
-            <p>Custom firmware and configurations may lead to intermittent connectivity or complete
-               service failure.</p>
-          </article>
         </div>
+        <a class="link-arrow" href="programmes.html">Programmes and firmware catalogue</a>
+      </header>
+      <div data-render="programme-cards"><p class="loading">Loading programmes&hellip;</p></div>
+    </div>
+  </section>
 
-        <h3 class="safety-sub">Responsibility &amp; support</h3>
-        <div class="safety-body">
-          <p>This project promotes <strong>open knowledge and interoperability</strong>, not reckless
-             deployment.</p>
-          <p>All experimentation is performed <strong>at your own risk</strong>. Contributors may
-             provide guidance when available, but support is <strong>voluntary, limited, and not
-             guaranteed</strong>.</p>
-          <ul class="safety-rules">
-            <li>Do not endanger shared infrastructure.</li>
-            <li>Do not disrupt others.</li>
-            <li>Proceed with discipline.</li>
+  <section class="section" aria-labelledby="halfbridge-title">
+    <div class="container feature">
+      <div>
+        <p class="kicker">Technical initiative</p>
+        <h2 id="halfbridge-title">PPPoE Half-Bridge</h2>
+        <div class="prose">
+          <p>PPPoE Half-Bridge keeps the PPPoE session on the ONT and hands the session's public
+             IPv4 address to the router over DHCP. The ONT's packet engine performs PPPoE
+             encapsulation in hardware, and the router runs a plain IPoE WAN with its own
+             offload intact.</p>
+          <p><a class="link-arrow" href="pppoe-half-bridge.html">How PPPoE Half-Bridge works</a></p>
+        </div>
+      </div>
+      <div class="spec">
+        <h3>Platform availability</h3>
+        <div data-render="halfbridge-summary"><p class="loading">Loading availability&hellip;</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--subtle" aria-labelledby="map-title">
+    <div class="container">
+      <header class="section-head section-head--split">
+        <div>
+          <p class="kicker">Deployments</p>
+          <h2 id="map-title">Countries with reported deployments</h2>
+          <p class="lede">
+            Contributors report working deployments in
+            <span data-stat="countries">19</span> countries. Operators are named only where a
+            contributor has verified them.
+          </p>
+        </div>
+        <a class="link-arrow" href="deployments.html#countries">Countries and operators</a>
+      </header>
+
+      <figure class="map">
+        <div class="map__frame">
+          <div class="map__canvas" data-render="map"><p class="loading">Loading map&hellip;</p></div>
+        </div>
+        <figcaption class="map__caption">
+          <ul class="map__legend">
+            <li><span class="swatch swatch--reported" aria-hidden="true"></span>Reported deployment</li>
+            <li><span class="swatch swatch--pin" aria-hidden="true"></span>Country marker</li>
           </ul>
-          <p class="safety-note">
-            A live network is not a place to experiment. Have the deployment planned, installed and
-            tested by a professional. See <a href="#suppliers">Regional Suppliers</a> for
-            integrators.
-          </p>
-        </div>
+          <span>Each marker represents a whole country. Map data: Natural Earth.</span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
 
-        <div class="principle">
-          <span class="principle-label">Principle</span>
-          <p class="principle-text">Open networking requires responsibility!</p>
-        </div>
+  <section class="section" aria-labelledby="news-title">
+    <div class="container split">
+      <div>
+        <header class="section-head">
+          <p class="kicker">News</p>
+          <h2 id="news-title">Latest updates</h2>
+        </header>
+        <div data-render="news-latest" data-limit="2"><p class="loading">Loading news&hellip;</p></div>
+        <p class="section-foot"><a class="link-arrow" href="news.html">All news</a></p>
       </div>
+
+      <aside class="notice" aria-labelledby="home-notice-title">
+        <p class="notice__title" id="home-notice-title">Responsible use</p>
+        <p>PON is a <strong>shared medium</strong>. One misbehaving ONU affects every subscriber
+           on the same splitter, and operators may suspend or penalise the account responsible.</p>
+        <p>Open PON Foundation does not support unplanned deployment on live networks. Have
+           deployments planned, installed and tested by a professional.</p>
+        <p><a class="link-arrow" href="responsible-use.html">Responsible Use notice</a></p>
+      </aside>
     </div>
   </section>
 
 </main>
 
-<!-- ================= FOOTER ================= -->
+<!-- layout:footer -->
 <footer class="site-footer">
-  <div class="container footer-inner">
-    <div class="footer-brand">
-      <div class="brand footer-logo">
-        <img class="brand-mark" src="assets/logo-mark.svg" alt="" width="34" height="34">
-        <span class="brand-text">
-          <span class="brand-name"><strong>OPEN</strong> <em>PON</em></span>
-          <span class="brand-sub">Foundation</span>
+  <div class="container site-footer__top">
+    <div class="site-footer__about">
+      <a class="brand" href="./">
+        <img class="brand__mark" src="assets/logo-mark.svg" alt="" width="36" height="36" loading="lazy">
+        <span class="brand__text">
+          <span class="brand__name">Open PON</span>
+          <span class="brand__sub">Foundation</span>
         </span>
-      </div>
-      <p class="footer-tagline">Opening the future of network connectivity.</p>
-      <p class="footer-note">
-        A vendor-neutral, volunteer effort for open, interoperable and privacy-respecting passive
-        optical networking.
-      </p>
+      </a>
+      <p>A vendor-neutral, volunteer effort for open, interoperable and privacy-respecting passive
+         optical networking.</p>
     </div>
 
-    <nav class="footer-nav" aria-label="Footer">
+    <nav class="site-footer__nav" aria-label="Footer">
       <div>
-        <h4>Foundation</h4>
-        <a href="#mission">Mission</a>
-        <a href="#news">News</a>
-        <a href="#achievements">Achievements</a>
-        <a href="#people">Key people</a>
-        <a href="#supporters">Supporters</a>
+        <h2 class="site-footer__heading">Foundation</h2>
+        <ul>
+          <li><a href="about.html">About</a></li>
+          <li><a href="about.html#principles">Principles</a></li>
+          <li><a href="community.html">Community</a></li>
+          <li><a href="news.html">News</a></li>
+        </ul>
       </div>
       <div>
-        <h4>Technology</h4>
-        <a href="#platforms">Platforms</a>
-        <a href="#firmware">Open firmware</a>
-        <a href="#devices">Supported devices</a>
-        <a href="#coverage">Coverage</a>
-        <a class="is-external" href="https://hack-gpon.org/"
-           target="_blank" rel="noopener noreferrer">hack-gpon.org</a>
+        <h2 class="site-footer__heading">Programmes</h2>
+        <ul>
+          <li><a href="programmes.html">Development programmes</a></li>
+          <li><a href="programmes.html#firmware">Firmware catalogue</a></li>
+          <li><a href="pppoe-half-bridge.html">PPPoE Half-Bridge</a></li>
+        </ul>
       </div>
       <div>
-        <h4>Deploy</h4>
-        <a href="#suppliers">Regional suppliers</a>
-        <a href="#safety">Safety notice</a>
+        <h2 class="site-footer__heading">Deployments</h2>
+        <ul>
+          <li><a href="deployments.html#countries">Countries</a></li>
+          <li><a href="deployments.html#hardware">Host hardware</a></li>
+          <li><a href="deployments.html#suppliers">Regional suppliers</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="site-footer__heading">Resources</h2>
+        <ul>
+          <li><a href="responsible-use.html">Responsible Use</a></li>
+          <li><a class="is-external" href="https://hack-gpon.org/" rel="external">hack-gpon.org</a></li>
+          <li><a class="is-external" href="https://github.com/Anime4000/RTL960x" rel="external">RTL960x on GitHub</a></li>
+        </ul>
       </div>
     </nav>
 
-    <div class="footer-sponsor">
-      <h4>Sponsors &amp; Support</h4>
-      <a class="sponsor-card" href="https://perfect.my" target="_blank" rel="noopener noreferrer">
-        <img src="assets/perfect.png" alt="Perfect Network">
+    <div class="site-footer__sponsor">
+      <h2 class="site-footer__heading">Sponsors and support</h2>
+      <a href="https://perfect.my" rel="external">
+        <img src="assets/perfect.png" alt="Perfect Network" width="851" height="315" loading="lazy" decoding="async">
       </a>
-      <p class="sponsor-caption">Sponsored by Perfect Network</p>
+      <p>Sponsored by Perfect Network</p>
     </div>
   </div>
 
-  <div class="container footer-bottom">
-    <p>&copy; <span id="year">2026</span> Open PON Foundation &middot; openpon.org</p>
-    <p class="footer-bottom-right">Open networking requires responsibility.</p>
+  <div class="container site-footer__base">
+    <p>&copy; <span data-year>2026</span> Open PON Foundation &middot; openpon.org</p>
+    <p>Open networking requires responsibility.</p>
   </div>
 </footer>
+<!-- /layout:footer -->
 
-<script src="js/main.js?v=2026.11.23.2"></script>
+<script src="js/main.js?v=2026.12.21.1"></script>
 </body>
 </html>
