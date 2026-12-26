@@ -8,7 +8,7 @@
 <meta name="description" content="PPPoE Half-Bridge keeps the PPPoE session on the ONT and hands the public IPv4 address to the router over DHCP, so the router runs a plain IPoE WAN with hardware offload.">
 <link rel="canonical" href="https://openpon.org/pppoe-half-bridge.html">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
-<meta name="version" content="2026.12.22.4">
+<meta name="version" content="2026.12.27.2">
 <meta name="author" content="Open PON Foundation">
 <meta name="theme-color" content="#ffffff">
 <meta name="color-scheme" content="light">
@@ -31,7 +31,7 @@
 <meta name="twitter:description" content="The ONT keeps the PPPoE session in its packet engine and hands the public IPv4 address to the router over DHCP.">
 <meta name="twitter:image" content="https://openpon.org/assets/og-cover.png">
 
-<link rel="stylesheet" href="css/style.css?v=2026.12.22.4">
+<link rel="stylesheet" href="css/style.css?v=2026.12.27.2">
 <script>document.documentElement.className += ' js';</script>
 
 <script type="application/ld+json">
@@ -125,10 +125,12 @@
       <ul>
         <li><a href="#overview">Overview</a></li>
         <li><a href="#operation">How it works</a></li>
+        <li><a href="#vbng">vBNG and LCP</a></li>
         <li><a href="#availability">Availability</a></li>
         <li><a href="#configuration">Configuration</a></li>
         <li><a href="#measurements">Measurements</a></li>
         <li><a href="#limitations">Limitations</a></li>
+        <li><a href="#history">History</a></li>
         <li><a href="#project">Project</a></li>
       </ul>
     </div>
@@ -150,6 +152,16 @@
          encapsulation in hardware. The router receives an ordinary DHCP lease and routes plain
          Ethernet frames, so its own hardware NAT and firewall offload operate as they do on an
          IPoE connection.</p>
+      <h3>PPP offload for x86 firewalls</h3>
+      <p>Many next-generation firewalls (NGFW) run on x86 CPUs and process PPPoE in software. Many
+         network adapters also cannot distribute PPPoE frames across CPU cores, so one core can
+         limit the throughput of the line. With PPPoE Half-Bridge the ONT carries the PPP work, the
+         firewall receives plain IP packets, and its CPU remains available for inspection, VPN and
+         filtering.</p>
+      <h3>Router replacement</h3>
+      <p>The PPPoE username and password are stored on the ONT. A subscriber can replace or reset
+         the router without having the PPPoE login to hand: the new router needs only its WAN
+         interface set to DHCP, which is the factory default on many routers.</p>
       </div>
     </div>
   </section>
@@ -231,7 +243,121 @@
     </div>
   </section>
 
-  <section class="section" id="availability" aria-labelledby="availability-title">
+  <section class="section" id="vbng" aria-labelledby="vbng-title">
+    <div class="container">
+      <header class="section-head">
+        <h2 id="vbng-title">Virtual BNG and LCP timing</h2>
+        <p class="lede">Many operators have moved PPPoE termination to a virtual BNG (vBNG), which
+           expects the PPPoE client to answer LCP messages in time.</p>
+      </header>
+
+      <figure>
+        <ol class="path-diagram" aria-label="PPPoE path from the virtual BNG to the subscriber ONT">
+          <li class="path-node">
+            <span class="path-node__role">Operator core</span>
+            <h3>Virtual BNG</h3>
+            <ul>
+              <li>Control plane and user plane can be separate systems
+                  (<a href="https://www.rfc-editor.org/rfc/rfc8772.html" rel="external">RFC 8772</a>)</li>
+              <li>Gateway redundancy by VRRP</li>
+              <li>Checks each session with
+                  <a href="https://support.huawei.com/enterprise/en/doc/EDOC1100278527/e6deca7e/understanding-pppoe-access" rel="external">LCP Echo-Request</a></li>
+            </ul>
+          </li>
+          <li class="path-link" aria-hidden="true"><span><b>VXLAN</b><br>PPPoE inside</span></li>
+          <li class="path-node">
+            <span class="path-node__role">Operator access</span>
+            <h3>OLT and access network</h3>
+            <ul>
+              <li>Carries PPPoE between the vBNG and the subscriber</li>
+              <li>Each stage adds to the round trip of an LCP message</li>
+            </ul>
+          </li>
+          <li class="path-link" aria-hidden="true"><span><b>Fibre</b><br>PPPoE</span></li>
+          <li class="path-node path-node--focus">
+            <span class="path-node__role">Subscriber ONT</span>
+            <h3>ONT in half-bridge mode</h3>
+            <ul>
+              <li>CPU answers LCP</li>
+              <li>PPE or FC carries subscriber traffic</li>
+            </ul>
+          </li>
+        </ol>
+      </figure>
+
+      <div class="lcp-pair">
+        <figure class="lcp-panel">
+          <h3>PPPoE client on a loaded CPU</h3>
+          <svg class="lcp" viewBox="0 0 400 336" role="img" aria-labelledby="lcp-late-t lcp-late-d">
+            <title id="lcp-late-t">LCP reply delayed by a loaded CPU</title>
+            <desc id="lcp-late-d">The vBNG sends an LCP Echo-Request. The CPU is busy forwarding every subscriber packet, so the reply waits. The echo timer of the vBNG expires, the vBNG sends a Terminate-Request, and the Echo-Reply arrives too late. The session is dropped.</desc>
+            <path class="lcp__lane" d="M50 52 V286 M215 52 V286 M347 52 V286"/>
+            <rect class="lcp__box" x="4" y="8" width="92" height="44"/><text class="lcp__name" x="50" y="27">vBNG</text><text class="lcp__sub" x="50" y="43">LCP echo timer</text>
+            <rect class="lcp__box" x="163" y="8" width="104" height="44"/><text class="lcp__name" x="215" y="27">CPU</text><text class="lcp__sub" x="215" y="43">PPPoE client</text>
+            <rect class="lcp__box" x="299" y="8" width="96" height="44"/><text class="lcp__name" x="347" y="27">Traffic</text><text class="lcp__sub" x="347" y="43">every packet</text>
+            <rect class="lcp__bar is-warn" x="204" y="66" width="22" height="214"/>
+            <path class="lcp__line is-muted" d="M347 76 H235"/><path class="lcp__head is-muted" d="M228 76 l8 -4.5 v9 z"/><path class="lcp__line is-muted" d="M347 96 H235"/><path class="lcp__head is-muted" d="M228 96 l8 -4.5 v9 z"/><path class="lcp__line is-muted" d="M347 116 H235"/><path class="lcp__head is-muted" d="M228 116 l8 -4.5 v9 z"/><path class="lcp__line is-muted" d="M347 136 H235"/><path class="lcp__head is-muted" d="M228 136 l8 -4.5 v9 z"/><path class="lcp__line is-muted" d="M347 156 H235"/><path class="lcp__head is-muted" d="M228 156 l8 -4.5 v9 z"/><path class="lcp__line is-muted" d="M347 176 H235"/><path class="lcp__head is-muted" d="M228 176 l8 -4.5 v9 z"/><path class="lcp__line is-muted" d="M347 196 H235"/><path class="lcp__head is-muted" d="M228 196 l8 -4.5 v9 z"/><path class="lcp__line is-muted" d="M347 216 H235"/><path class="lcp__head is-muted" d="M228 216 l8 -4.5 v9 z"/><path class="lcp__line is-muted" d="M347 236 H235"/><path class="lcp__head is-muted" d="M228 236 l8 -4.5 v9 z"/><path class="lcp__line is-muted" d="M347 256 H235"/><path class="lcp__head is-muted" d="M228 256 l8 -4.5 v9 z"/><path class="lcp__line is-muted" d="M347 276 H235"/><path class="lcp__head is-muted" d="M228 276 l8 -4.5 v9 z"/>
+            <path class="lcp__line is-accent" d="M50 92 H196"/><path class="lcp__head is-accent" d="M203 92 l-8 -4.5 v9 z"/><text class="lcp__msg is-accent" x="126" y="86">Echo-Request</text>
+            <text class="lcp__note" x="126" y="130">reply waits for the CPU</text>
+            <circle class="lcp__dot is-danger" cx="50" cy="168" r="5"/><text class="lcp__msg is-danger is-start" x="62" y="172">timer expires</text>
+            <path class="lcp__line is-danger" d="M50 208 H196"/><path class="lcp__head is-danger" d="M203 208 l-8 -4.5 v9 z"/><text class="lcp__msg is-danger" x="126" y="202">Terminate-Request</text>
+            <path class="lcp__line is-muted" d="M203 248 H57"/><path class="lcp__head is-muted" d="M50 248 l8 -4.5 v9 z"/><text class="lcp__msg is-muted" x="126" y="242">Echo-Reply, too late</text>
+            <rect class="lcp__result is-danger" x="4" y="294" width="391" height="34"/><text class="lcp__name" x="200" y="316">Session dropped</text>
+          </svg>
+          <figcaption>Every packet and every LCP message share one CPU. Under load, the reply can
+            miss the echo timer.</figcaption>
+        </figure>
+        <figure class="lcp-panel">
+          <h3>PPPoE Half-Bridge with PPE or FC</h3>
+          <svg class="lcp" viewBox="0 0 400 336" role="img" aria-labelledby="lcp-fast-t lcp-fast-d">
+            <title id="lcp-fast-t">LCP reply in time with PPPoE Half-Bridge</title>
+            <desc id="lcp-fast-d">Subscriber flows stay in the PPE or FC packet engine. The ONT CPU carries no bound traffic and answers each LCP Echo-Request at once, before the echo timer of the vBNG expires. The session stays up.</desc>
+            <path class="lcp__lane" d="M50 52 V286 M215 52 V286 M347 52 V286"/>
+            <rect class="lcp__box" x="4" y="8" width="92" height="44"/><text class="lcp__name" x="50" y="27">vBNG</text><text class="lcp__sub" x="50" y="43">LCP echo timer</text>
+            <rect class="lcp__box" x="163" y="8" width="104" height="44"/><text class="lcp__name" x="215" y="27">ONT CPU</text><text class="lcp__sub" x="215" y="43">PPPoE client</text>
+            <rect class="lcp__box is-focus" x="299" y="8" width="96" height="44"/><text class="lcp__name" x="347" y="27">PPE or FC</text><text class="lcp__sub" x="347" y="43">bound flows</text>
+            <rect class="lcp__bar is-accent" x="336" y="66" width="22" height="214"/>
+            <path class="lcp__flow" d="M347 86 V260"/><path class="lcp__flowhead" d="M347 78 l-5 9 h10 z M347 268 l-5 -9 h10 z"/>
+            <rect class="lcp__bar is-ok" x="204" y="84" width="22" height="42"/><rect class="lcp__bar is-ok" x="204" y="200" width="22" height="42"/>
+            <path class="lcp__line is-accent" d="M50 92 H196"/><path class="lcp__head is-accent" d="M203 92 l-8 -4.5 v9 z"/><text class="lcp__msg is-accent" x="126" y="86">Echo-Request</text>
+            <path class="lcp__line is-ok" d="M203 118 H57"/><path class="lcp__head is-ok" d="M50 118 l8 -4.5 v9 z"/><text class="lcp__msg is-ok" x="126" y="112">Echo-Reply</text>
+            <circle class="lcp__dot is-ok" cx="50" cy="160" r="5"/><text class="lcp__msg is-ok is-start" x="62" y="164">reply in time</text>
+            <path class="lcp__line is-accent" d="M50 208 H196"/><path class="lcp__head is-accent" d="M203 208 l-8 -4.5 v9 z"/><text class="lcp__msg is-accent" x="126" y="202">Echo-Request</text>
+            <path class="lcp__line is-ok" d="M203 234 H57"/><path class="lcp__head is-ok" d="M50 234 l8 -4.5 v9 z"/><text class="lcp__msg is-ok" x="126" y="228">Echo-Reply</text>
+            <text class="lcp__note" x="281" y="150">bound flows</text><text class="lcp__note" x="281" y="166">skip the CPU</text>
+            <rect class="lcp__result is-ok" x="4" y="294" width="391" height="34"/><text class="lcp__name" x="200" y="316">Session stays up</text>
+          </svg>
+          <figcaption>Bound flows stay in the packet engine. The CPU is free to answer each
+            Echo-Request on arrival.</figcaption>
+        </figure>
+      </div>
+      <p class="section-foot">Illustrative sequence. The echo interval and the number of missed replies
+        that end a session are set by the operator.</p>
+
+      <div class="spec-grid">
+        <article class="spec">
+          <h3>LCP ahead of traffic</h3>
+          <p>The MediaTek PPE and the Realtek FC flow engine forward established flows without the
+             CPU, so an LCP message does not queue behind subscriber traffic. In the Realtek FC bench
+             test the ONT's CPU remained 93 to 97 per cent idle during the transfer. LCP gains its
+             priority from this separation; the packages set no dedicated LCP queue. Disabling the
+             hardware path returns the traffic to the CPU and removes the benefit.</p>
+        </article>
+        <article class="spec">
+          <h3>Field observation</h3>
+          <p>On one subscriber line in February 2026, a BNG with a VRRP virtual MAC address ended the
+             PPPoE session 13 times in ten days. The PPPoE client ran on a router, and the behaviour
+             was recorded with four ONTs in bridge mode. In the logged examples the router answered
+             each Echo-Request, and a Terminate-Request arrived 20 seconds after the last reply, when
+             the next echo was due. The cause is not confirmed. A router log cannot show when a reply
+             reaches the BNG, so late or lost replies remain one possible cause, alongside a VRRP
+             event or a session policy.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--subtle" id="availability" aria-labelledby="availability-title">
     <div class="container">
       <header class="section-head">
         <h2 id="availability-title">Platform availability</h2>
@@ -244,7 +370,7 @@
     </div>
   </section>
 
-  <section class="section section--subtle" id="configuration" aria-labelledby="configuration-title">
+  <section class="section" id="configuration" aria-labelledby="configuration-title">
     <div class="container split">
       <div class="prose">
         <h2 id="configuration-title">Configuration</h2>
@@ -274,7 +400,7 @@
     </div>
   </section>
 
-  <section class="section" id="measurements" aria-labelledby="measurements-title">
+  <section class="section section--subtle" id="measurements" aria-labelledby="measurements-title">
     <div class="container">
       <header class="section-head">
         <h2 id="measurements-title">Measurements</h2>
@@ -368,7 +494,7 @@
     </div>
   </section>
 
-  <section class="section section--subtle" id="limitations" aria-labelledby="limitations-title">
+  <section class="section" id="limitations" aria-labelledby="limitations-title">
     <div class="container">
       <div class="prose">
       <h2 id="limitations-title">Requirements and limitations</h2>
@@ -388,6 +514,58 @@
             set out in the <a href="responsible-use.html">Responsible Use notice</a> apply to the
             optical side in full.</li>
       </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--subtle" id="history" aria-labelledby="history-title">
+    <div class="container">
+      <header class="section-head">
+        <h2 id="history-title">History</h2>
+        <p class="lede">Half-bridge operation dates from ADSL modems. PPPoE Half-Bridge brings the
+           same address hand-off to PON equipment and moves the encapsulation into hardware.</p>
+      </header>
+      <div class="prose">
+        <ol class="timeline">
+          <li>
+            <span class="timeline__when">xDSL era</span>
+            <h3>Half-bridge modems</h3>
+            <p>ADSL services commonly used PPP, carried as PPPoA
+               (<a href="https://www.rfc-editor.org/rfc/rfc2364" rel="external">RFC 2364</a>, 1998) or PPPoE
+               (<a href="https://www.rfc-editor.org/rfc/rfc2516" rel="external">RFC 2516</a>, 1999). Some
+               modems offered a half-bridge mode, in which the modem held the PPP session and passed
+               the public address to the computer or router behind it over DHCP. The ATL Telecom AM30
+               manual documents it as
+               <a href="https://www.manualsdir.com/manuals/794713/atl-telecom-am30.html?page=121" rel="external">Zero
+               Installation PPP Bridge (ZIPB)</a>, and
+               <a href="https://forum.mikrotik.com/t/pppoa-halfbridge-to-mikrotik-problems/19779" rel="external">forum
+               reports from 2008</a> describe its use in front of MikroTik routers.</p>
+          </li>
+          <li>
+            <span class="timeline__when">PON era</span>
+            <h3>PON without half-bridge</h3>
+            <p>Fibre services kept PPPoE, but the half-bridge mode was not carried over to common PON
+               equipment. The usual choices were an ONT that bridges PPPoE frames to the subscriber's
+               router, or an ONT that runs the PPPoE client and performs NAT itself.</p>
+          </li>
+          <li>
+            <span class="timeline__when">2025</span>
+            <h3>Shell script experiment on PON</h3>
+            <p>Anime4000 ran a half-bridge on an ONT with a simple shell script, which started the
+               PPPoE client and leased the session address over DHCP. The result was
+               <a href="https://forum.lowyat.net/index.php?showtopic=4925452&amp;st=1620&amp;p=112180364#entry112180364" rel="external">posted
+               on the Lowyat.NET forum</a> on 23 September 2025, with a computer holding the public
+               address by DHCP and a speed test of 2089.05 Mbit/s downstream.</p>
+          </li>
+          <li>
+            <span class="timeline__when">2027</span>
+            <h3>Community firmware</h3>
+            <p>PPPoE Half-Bridge becomes a feature of community firmware from Peter-PON, NijikaWrt and
+               RemixWrt IIDX. The first NijikaWrt and RemixWrt IIDX builds were tested in December
+               2026. The current state of each platform is listed under
+               <a href="#availability">Platform availability</a>.</p>
+          </li>
+        </ol>
       </div>
     </div>
   </section>
@@ -505,6 +683,6 @@
 </footer>
 <!-- /layout:footer -->
 
-<script src="js/main.js?v=2026.12.22.4"></script>
+<script src="js/main.js?v=2026.12.27.2"></script>
 </body>
 </html>
