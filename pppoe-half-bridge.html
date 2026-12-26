@@ -126,6 +126,7 @@
         <li><a href="#overview">Overview</a></li>
         <li><a href="#operation">How it works</a></li>
         <li><a href="#vbng">vBNG and LCP</a></li>
+        <li><a href="#use-case">Use case</a></li>
         <li><a href="#availability">Availability</a></li>
         <li><a href="#configuration">Configuration</a></li>
         <li><a href="#measurements">Measurements</a></li>
@@ -152,10 +153,18 @@
          encapsulation in hardware. The router receives an ordinary DHCP lease and routes plain
          Ethernet frames, so its own hardware NAT and firewall offload operate as they do on an
          IPoE connection.</p>
+      <h3>Services above 2 Gbit/s over PPPoE</h3>
+      <p>PPPoE Half-Bridge allows an operator to offer services above 2 Gbit/s without moving
+         subscribers away from PPPoE. The BNG, authentication and accounting remain as they are,
+         and the subscriber's router does not need PPPoE offload. The ONT's packet engine is
+         designed to process the PPPoE header at line rate. <a href="#speed-tests-title">Speed
+         tests</a> on a live PPPoE service recorded more than 2 Gbit/s downstream on two ONTs with
+         2.5 GbE ports.</p>
       <h3>PPP offload for x86 firewalls</h3>
-      <p>Many next-generation firewalls (NGFW) run on x86 CPUs and process PPPoE in software. Many
-         network adapters also cannot distribute PPPoE frames across CPU cores, so one core can
-         limit the throughput of the line. With PPPoE Half-Bridge the ONT carries the PPP work, the
+      <p>Many next-generation firewalls (NGFW) run on x86 CPUs and process PPPoE in software. A
+         single PPPoE session is commonly processed on
+         <a href="https://arcbox.dev/blog/unifi-pppoe-half-bridge-acceleration" rel="external">one CPU core</a>, so that core can limit the throughput of the
+         line. With PPPoE Half-Bridge the ONT carries the PPP work, the
          firewall receives plain IP packets, and its CPU remains available for inspection, VPN and
          filtering.</p>
       <h3>Router replacement</h3>
@@ -357,7 +366,58 @@
     </div>
   </section>
 
-  <section class="section section--subtle" id="availability" aria-labelledby="availability-title">
+  <section class="section section--subtle" id="use-case" aria-labelledby="use-case-title">
+    <div class="container">
+      <header class="section-head">
+        <h2 id="use-case-title">Use case: UniFi gateway on a 5 Gbit/s line</h2>
+        <p class="lede">ArcBox Labs <a href="https://arcbox.dev/blog/unifi-pppoe-half-bridge-acceleration" rel="external">published a case study</a> in
+           August 2026 on an office with a 5 Gbit/s PPPoE service and a UniFi Dream Machine Pro Max.
+           The gateway could not approach the line rate while it ran the PPPoE client.</p>
+      </header>
+
+      <div class="subhead">
+        <h3 id="unifi-title">PPPoE throughput of UniFi gateways</h3>
+      </div>
+      <div class="table-wrap">
+        <table class="table table--stack" aria-labelledby="unifi-title">
+          <thead>
+            <tr><th scope="col">Gateway</th><th scope="col">Typical speed test over PPPoE</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">UDM Pro, UDM SE</th><td data-label="Speed test">1200 to 1500 Mbit/s</td></tr>
+            <tr><th scope="row">UDM Pro Max</th><td data-label="Speed test">1400 to 1800 Mbit/s</td></tr>
+            <tr><th scope="row">EFG</th><td data-label="Speed test">1400 to 2400 Mbit/s</td></tr>
+            <tr><th scope="row">UCG Fiber</th><td data-label="Speed test">Above 5000 Mbit/s, with PPPoE offload in its SoC</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="section-foot">Figures reported by ArcBox Labs. The Foundation has not repeated these
+        tests.</p>
+
+      <div class="spec-grid">
+        <article class="spec">
+          <h3>Half-bridge on a separate device</h3>
+          <p>ArcBox Labs placed an OpenWrt device, a Banana Pi BPI-R4 Pro in its example, between the
+             ONT and the gateway. The device runs the PPPoE client and leases the public IPv4 address
+             to the gateway over DHCP. The gateway keeps routing, NAT and IDS/IPS. The authors report
+             more than 5000 Mbit/s over PPPoE with this arrangement. The scripts are published as
+             <a href="https://github.com/arcboxlabs/pppoe-half-bridge" rel="external">arcboxlabs/pppoe-half-bridge</a> under AGPL-3.0.</p>
+        </article>
+        <article class="spec">
+          <h3>Half-bridge on the ONT</h3>
+          <p>PPPoE Half-Bridge applies the same principle on the ONT, so no additional device is
+             needed between the fibre and the gateway. The gateway WAN is set to DHCP in both cases.
+             The two projects are independent and differ in detail: ArcBox Labs leases the address
+             within a /24 subnet, and PPPoE Half-Bridge leases it as a /32 with a classless static
+             route.</p>
+        </article>
+      </div>
+      <p class="section-foot">The same arrangement suits other gateways without PPPoE offload,
+        including x86 firewalls, on services above the rate their CPU can process.</p>
+    </div>
+  </section>
+
+  <section class="section" id="availability" aria-labelledby="availability-title">
     <div class="container">
       <header class="section-head">
         <h2 id="availability-title">Platform availability</h2>
@@ -370,7 +430,7 @@
     </div>
   </section>
 
-  <section class="section" id="configuration" aria-labelledby="configuration-title">
+  <section class="section section--subtle" id="configuration" aria-labelledby="configuration-title">
     <div class="container split">
       <div class="prose">
         <h2 id="configuration-title">Configuration</h2>
@@ -400,7 +460,7 @@
     </div>
   </section>
 
-  <section class="section section--subtle" id="measurements" aria-labelledby="measurements-title">
+  <section class="section" id="measurements" aria-labelledby="measurements-title">
     <div class="container">
       <header class="section-head">
         <h2 id="measurements-title">Measurements</h2>
@@ -494,7 +554,7 @@
     </div>
   </section>
 
-  <section class="section" id="limitations" aria-labelledby="limitations-title">
+  <section class="section section--subtle" id="limitations" aria-labelledby="limitations-title">
     <div class="container">
       <div class="prose">
       <h2 id="limitations-title">Requirements and limitations</h2>
@@ -518,7 +578,7 @@
     </div>
   </section>
 
-  <section class="section section--subtle" id="history" aria-labelledby="history-title">
+  <section class="section" id="history" aria-labelledby="history-title">
     <div class="container">
       <header class="section-head">
         <h2 id="history-title">History</h2>
@@ -543,10 +603,13 @@
           </li>
           <li>
             <span class="timeline__when">PON era</span>
-            <h3>PON without half-bridge</h3>
-            <p>Fibre services kept PPPoE, but the half-bridge mode was not carried over to common PON
-               equipment. The usual choices were an ONT that bridges PPPoE frames to the subscriber's
-               router, or an ONT that runs the PPPoE client and performs NAT itself.</p>
+            <h3>PON largely without half-bridge</h3>
+            <p>Fibre services kept PPPoE, but most PON equipment arrived without a half-bridge mode.
+               The usual choices were an ONT that bridges PPPoE frames to the subscriber's router, or
+               an ONT that runs the PPPoE client and performs NAT itself. Some operator-supplied
+               units offer a
+               <a href="https://arcbox.dev/blog/unifi-pppoe-half-bridge-acceleration" rel="external">comparable
+               function</a> under names such as IP Passthrough, Advanced DMZ or DMZplus.</p>
           </li>
           <li>
             <span class="timeline__when">2025</span>
@@ -558,11 +621,18 @@
                address by DHCP and a speed test of 2089.05 Mbit/s downstream.</p>
           </li>
           <li>
+            <span class="timeline__when">2026</span>
+            <h3>Half-bridge on a separate OpenWrt device</h3>
+            <p>ArcBox Labs published OpenWrt scripts that run the half-bridge on a device between the
+               ONT and a UniFi gateway, described in the <a href="#use-case">use case</a>. In December
+               2026 the first NijikaWrt and RemixWrt IIDX builds with PPPoE Half-Bridge were tested on
+               the ONT itself.</p>
+          </li>
+          <li>
             <span class="timeline__when">2027</span>
             <h3>Community firmware</h3>
             <p>PPPoE Half-Bridge becomes a feature of community firmware from Peter-PON, NijikaWrt and
-               RemixWrt IIDX. The first NijikaWrt and RemixWrt IIDX builds were tested in December
-               2026. The current state of each platform is listed under
+               RemixWrt IIDX. The current state of each platform is listed under
                <a href="#availability">Platform availability</a>.</p>
           </li>
         </ol>
@@ -570,7 +640,7 @@
     </div>
   </section>
 
-  <section class="section" id="project" aria-labelledby="project-title">
+  <section class="section section--subtle" id="project" aria-labelledby="project-title">
     <div class="container split">
       <div>
         <header class="section-head">
@@ -596,6 +666,7 @@
         <ul class="link-list">
           <li><a class="link-arrow" href="news.html#remix-ont-pppoe-half-bridge">Half-Bridge on the Remix ONT Box</a></li>
           <li><a class="link-arrow" href="news.html#falc-on-pppoe-half-bridge">Half-Bridge for FALC ON sticks</a></li>
+          <li><a class="link-arrow" href="https://arcbox.dev/blog/unifi-pppoe-half-bridge-acceleration" rel="external">ArcBox Labs: UniFi case study</a></li>
           <li><a class="link-arrow" href="programmes.html#firmware">Firmware catalogue</a></li>
           <li><a class="link-arrow" href="deployments.html#hardware">Supported host hardware</a></li>
         </ul>
